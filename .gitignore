@@ -1,0 +1,84 @@
+# Dependências
+node_modules/
+vendor/
+.venv/
+venv/
+
+# Builds
+dist/
+build/
+out/
+target/
+.next/
+.nuxt/
+.output/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.vite/
+.turbo/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# Testes
+coverage/
+.nyc_output/
+.pytest_cache/
+
+# IDEs e editores
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java
+*.class
+.gradle/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Certificados e chaves privadas
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bancos de dados locais
+*.sqlite
+*.sqlite3
+*.db
+
+# Configurações de deploy
+.vercel/
+.netlify/
