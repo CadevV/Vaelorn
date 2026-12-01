@@ -17,3 +17,32 @@ export const healthRpg = async () => {
     throw error;
   }
 };
+
+export const getRacesApi = async () => {
+  try {
+    const response = await fetch(`${URL_BASE}/races`);
+    if (!response.ok) {
+      throw new Error("Erro ao buscar raças da API");
+    }
+
+    const dados = await response.json();
+    return dados;
+  } catch (error) {
+    console.error("Erro ao buscar raças da API:", error);
+    throw error;
+  }
+};
+
+export const getClassesApi = async () => {
+  try {
+    const response = await fetch(`${URL_BASE}/classes`);
+    if (!response.ok) {
+      throw new Error("Erro ao buscar classes da API");
+    }
+    const dados = await response.json();
+    return dados;
+  } catch (error) {
+    console.error("Erro ao buscar classes da API:", error);
+    throw error;
+  }
+};
