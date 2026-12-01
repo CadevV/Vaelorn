@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 
-const Button = ({ name, setModal }) => {
+const Button = ({ name, onclick, setModal }) => {
   function handleClick() {
-    if (name === "Sair") {
+    if (onclick === "Sair") {
       alert("Saindo do jogo... (em Breve)");
-    } else if (name === "Configuracoes") {
+    } else if (onclick === "Configuracoes") {
       setModal({nome: "Configuracoes", open: true});
     } else {
       setModal({nome: "Carregar Jogo", open: true});
