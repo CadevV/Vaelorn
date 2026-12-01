@@ -1,29 +1,19 @@
-import { useEffect } from "react";
 import { getClassesApi, getRacesApi } from "../../../services/apiRpg";
 
 const BtnAside = ({ name, setOpenPage }) => {
   async function alterPage() {
     if (name === "Raça") {
       const races = await getRacesApi();
-      setOpenPage({ name: name, race: [races.results] });
+      setOpenPage({ name: name, race: races.results });
     } else if (name === "Classe") {
       const classes = await getClassesApi();
-      setOpenPage({ name: name, class: [classes.results] });
+      setOpenPage({ name: name, class: classes.results });
     } else if (name === "Atributos") {
       setOpenPage({ name: name });
+    } else {
+        setOpenPage({ name: name });
     }
   }
-
-  useEffect(() => {
-    setOpenPage({ name: "Raça" });
-
-    const getRaces = async () => {
-      const races = await getRacesApi();
-      setOpenPage((prevState) => ({ ...prevState, race: [races.results] }));
-    };
-
-    getRaces();
-  }, [setOpenPage]);
 
   return (
     <>

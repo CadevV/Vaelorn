@@ -33,6 +33,21 @@ export const getRacesApi = async () => {
   }
 };
 
+export const getRacesQueryApi = async (raceIndex) => {
+  try {
+    const response = await fetch(`${URL_BASE}/races/${raceIndex}`);
+    if (!response.ok) {
+      throw new Error("Erro ao buscar detalhes da raça na API");
+    }
+
+    const dados = await response.json();
+    return dados;
+  } catch (error) {
+    console.error("Erro ao buscar detalhes da raça na API:", error);
+    throw error;
+  }
+};
+
 export const getClassesApi = async () => {
   try {
     const response = await fetch(`${URL_BASE}/classes`);
@@ -43,6 +58,20 @@ export const getClassesApi = async () => {
     return dados;
   } catch (error) {
     console.error("Erro ao buscar classes da API:", error);
+    throw error;
+  }
+};
+
+export const getClassesQueryApi = async (classIndex) => {
+  try {
+    const response = await fetch(`${URL_BASE}/classes/${classIndex}`);
+    if (!response.ok) {
+      throw new Error("Erro ao buscar detalhes da classe na API");
+    }
+    const dados = await response.json();
+    return dados;
+  } catch (error) {
+    console.error("Erro ao buscar detalhes da classe na API:", error);
     throw error;
   }
 };

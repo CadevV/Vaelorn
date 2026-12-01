@@ -1,11 +1,21 @@
 import { X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BtnAside from "./components/BtnAside";
 import ContPage from "./components/ContPage";
+import { getRacesApi } from "../../services/apiRpg";
 
 const CreateChar = () => {
-  const [openPage, setOpenPage] = useState({});
+  const [openPage, setOpenPage] = useState({
+    name: "Raça",
+    race: [],
+    class: [],
+  });
+  const [btns, setBtns] = useState([
+    { name: "Raça" },
+    { name: "Classe" },
+    { name: "Atributos" },
+  ]);
   const [person, setPerson] = useState({
     name: "",
     race: "",
@@ -21,6 +31,15 @@ const CreateChar = () => {
     },
   });
 
+  useEffect(() => {
+    const getRaces = async () => {
+      const races = await getRacesApi();
+      setOpenPage((prevState) => ({ ...prevState, race: races.results }));
+    };
+
+    getRaces();
+  }, [setOpenPage]);
+
   return (
     <>
       <Link
@@ -33,22 +52,30 @@ const CreateChar = () => {
         <div className="flex h-3/4 w-1/2 rounded-lg border shadow-md shadow-yellow-500">
           <aside className="w-1/4 border-r p-2">
             <ul className="flex flex-col gap-2">
-              <BtnAside name="Raça" setOpenPage={setOpenPage} />
-              <BtnAside name="Classe" setOpenPage={setOpenPage} />
-              <BtnAside name="Atributos" setOpenPage={setOpenPage} />
+              {btns.map((btn) => (
+                <BtnAside
+                  key={btn.name}
+                  name={btn.name}
+                  setOpenPage={setOpenPage}
+                />
+              ))}
             </ul>
           </aside>
 
           <div className="flex w-3/4 flex-col p-1">
-            <ContPage openPage={openPage} setPerson={setPerson} />
+            <ContPage
+              openPage={openPage}
+              setPerson={setPerson}
+              setBtns={setBtns}
+            />
           </div>
         </div>
 
-        <div className="flex flex-col h-3/4 w-1/2 rounded-lg border p-2 shadow-md shadow-yellow-500">
+        <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
           {
             <>
-              <h3>Raça: {person.race}</h3>
-              <h3>Classe: {person.class}</h3>
+              <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
+              <h3>Classe: {person.class ? person.class : "Nenhuma"}</h3>
             </>
           }
 
