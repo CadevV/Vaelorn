@@ -1,20 +1,12 @@
-import { useEffect } from "react"
-import { healthRpg } from "./services/apiRpg"
+import { Route, Routes } from "react-router-dom"
+import StartPage from "./pages/StartPage/StartPage"
 
 const App = () => {
-
-  useEffect(()=>{
-    const helth = async () => {
-      const dados = await healthRpg()
-      console.log(dados)
-    }
-
-    helth()
-  }, [])
-
   return (
     <>
-      <h1>Welcome to Vaelorn</h1>
+      <Routes>
+        <Route path="/" element={<StartPage />} />
+      </Routes>
     </>
   )
 }

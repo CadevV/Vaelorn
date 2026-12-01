@@ -1,8 +1,8 @@
-const URL_BASE = "https://www.dnd5eapi.co/api";
+const URL_BASE = "https://www.dnd5eapi.co/api/2014";
 
 export const healthRpg = async () => {
   try {
-    const response = await fetch(`${URL_BASE}/2014`);
+    const response = await fetch(`${URL_BASE}`);
 
     if (!response.ok) {
       throw new Error("Erro ao buscar dados da API");
