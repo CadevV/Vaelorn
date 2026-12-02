@@ -74,7 +74,7 @@ const CreateChar = () => {
         </div>
 
         <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
-          <ContPerson person={person} />
+          <ContPerson person={person} setPerson={setPerson} />
         </div>
       </div>
     </>
