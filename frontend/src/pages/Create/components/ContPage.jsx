@@ -1,7 +1,7 @@
 import { getClassesQueryApi, getRacesQueryApi } from "../../../services/apiRpg";
 import TableAbility from "./TableAbility";
 
-const ContPage = ({ openPage, setPerson, setBtns, person }) => {
+const ContPage = ({ openPage, setPerson, setBtns, person, points, setPoints }) => {
   async function selectRace(raceSelect) {
     setPerson((prev) => ({ ...prev, race: raceSelect }));
     console.log("Raça selecionada:", raceSelect);
@@ -55,7 +55,7 @@ const ContPage = ({ openPage, setPerson, setBtns, person }) => {
           </ul>
         ) : (
           <div className="mt-4 flex flex-col gap-2">
-            <TableAbility person={person} add setPerson={setPerson} />
+            <TableAbility person={person} add setPerson={setPerson} points={points} setPoints={setPoints} />
           </div>
         )}
       </div>

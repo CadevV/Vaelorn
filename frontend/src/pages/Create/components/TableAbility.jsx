@@ -1,7 +1,6 @@
 import { Minus, Plus } from "lucide-react";
-import { useState } from "react";
 
-const TableAbility = ({ person, add, setPerson }) => {
+const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
   const attributes = [
     { name: "Força", key: "strength" },
     { name: "Destreza", key: "dexterity" },
@@ -11,10 +10,8 @@ const TableAbility = ({ person, add, setPerson }) => {
     { name: "Carisma", key: "charisma" },
   ];
 
-  const [points, setPoints] = useState(27);
-
   const addAttribute = (key) => {
-    if (points < 0 || person.attributes[key] >= 15) {
+    if (points <= 0 || person.attributes[key] >= 15) {
       return;
     } else {
       setPoints((prevPoints) => prevPoints - 1);

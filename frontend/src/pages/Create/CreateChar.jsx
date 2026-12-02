@@ -32,6 +32,8 @@ const CreateChar = () => {
     },
   });
 
+  const [points, setPoints] = useState(27);
+
   useEffect(() => {
     const getRaces = async () => {
       const races = await getRacesApi();
@@ -69,6 +71,8 @@ const CreateChar = () => {
               setPerson={setPerson}
               setBtns={setBtns}
               person={person}
+              points={points}
+              setPoints={setPoints}
             />
           </div>
         </div>
