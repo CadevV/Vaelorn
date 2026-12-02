@@ -1,28 +1,32 @@
+import { useState } from "react";
 import { getClassesQueryApi, getRacesQueryApi } from "../../../services/apiRpg";
+import TableAbility from "./TableAbility";
 
-const ContPage = ({ openPage, setPerson, setBtns }) => {
-    async function selectRace(raceSelect) {
-        setPerson((prev) => ({ ...prev, race: raceSelect }));
-        console.log("Raça selecionada:", raceSelect);
+const ContPage = ({ openPage, setPerson, setBtns, person }) => {
+    const [add, setAdd] = useState(true);
 
-        const raceQuery = await getRacesQueryApi(raceSelect);
-        console.log("Consulta de raça:", raceQuery);
+  async function selectRace(raceSelect) {
+    setPerson((prev) => ({ ...prev, race: raceSelect }));
+    console.log("Raça selecionada:", raceSelect);
+
+    const raceQuery = await getRacesQueryApi(raceSelect);
+    console.log("Consulta de raça:", raceQuery);
+  }
+  async function selectClass(classSelect) {
+    setPerson((prev) => ({ ...prev, class: classSelect }));
+    console.log("Classe selecionada:", classSelect);
+
+    const classQuery = await getClassesQueryApi(classSelect);
+    console.log("Consulta de classe:", classQuery);
+
+    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
+
+    if (classQuery.spells && classQuery.spells.length > 0) {
+      setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
+    } else {
+      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     }
-    async function selectClass(classSelect) {
-        setPerson((prev) => ({ ...prev, class: classSelect }));
-        console.log("Classe selecionada:", classSelect);
-
-        const classQuery = await getClassesQueryApi(classSelect);
-        console.log("Consulta de classe:", classQuery);
-
-        setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
-
-        if(classQuery.spells && classQuery.spells.length > 0) {
-            setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
-        } else {
-            setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
-        }
-    }
+  }
 
   return (
     <>
@@ -33,7 +37,7 @@ const ContPage = ({ openPage, setPerson, setBtns }) => {
             {openPage.race.map((race) => (
               <li
                 key={race.index}
-                className="aspect-square h-1/5 w-1/5 rounded-lg p-2 hover:bg-gray-700 flex justify-center items-center cursor-pointer bg-gray-300 text-gray-900 border border-yellow-500"
+                className="flex aspect-square h-1/5 w-1/5 cursor-pointer items-center justify-center rounded-lg border border-yellow-500 bg-gray-300 p-2 text-gray-900 hover:bg-gray-700"
                 onClick={() => selectRace(race.index)}
               >
                 {race.name}
@@ -45,14 +49,18 @@ const ContPage = ({ openPage, setPerson, setBtns }) => {
             {openPage.class.map((classe) => (
               <li
                 key={classe.index}
-                className="aspect-square h-1/5 w-1/5 rounded-lg p-2 hover:bg-gray-700 flex justify-center items-center cursor-pointer bg-gray-300 text-gray-900 border border-yellow-500"
+                className="flex aspect-square h-1/5 w-1/5 cursor-pointer items-center justify-center rounded-lg border border-yellow-500 bg-gray-300 p-2 text-gray-900 hover:bg-gray-700"
                 onClick={() => selectClass(classe.index)}
               >
                 {classe.name}
               </li>
             ))}
           </ul>
-        ) : null}
+        ) : (
+          <div className="mt-4 flex flex-col gap-2">
+            <TableAbility person={person} add={add} setAdd={setAdd} />
+          </div>
+        )}
       </div>
     </>
   );

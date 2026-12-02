@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import BtnAside from "./components/BtnAside";
 import ContPage from "./components/ContPage";
 import { getRacesApi } from "../../services/apiRpg";
+import ContPerson from "./components/ContPerson";
 
 const CreateChar = () => {
   const [openPage, setOpenPage] = useState({
@@ -67,21 +68,13 @@ const CreateChar = () => {
               openPage={openPage}
               setPerson={setPerson}
               setBtns={setBtns}
+              person={person}
             />
           </div>
         </div>
 
         <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
-          {
-            <>
-              <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
-              <h3>Classe: {person.class ? person.class : "Nenhuma"}</h3>
-            </>
-          }
-
-          <button className="mt-auto rounded-lg border border-yellow-500 p-3 hover:bg-gray-700">
-            Criar Personagem
-          </button>
+          <ContPerson person={person} />
         </div>
       </div>
     </>
