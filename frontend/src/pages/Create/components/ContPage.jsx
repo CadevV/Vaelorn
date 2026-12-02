@@ -55,7 +55,7 @@ const ContPage = ({ openPage, setPerson, setBtns, person }) => {
           </ul>
         ) : (
           <div className="mt-4 flex flex-col gap-2">
-            <TableAbility person={person} add />
+            <TableAbility person={person} add setPerson={setPerson} />
           </div>
         )}
       </div>

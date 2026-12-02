@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import { useState } from "react";
 
 const TableAbility = ({ person, add, setPerson }) => {
   const attributes = [
@@ -10,22 +11,33 @@ const TableAbility = ({ person, add, setPerson }) => {
     { name: "Carisma", key: "charisma" },
   ];
 
+  const [points, setPoints] = useState(27);
+
   const addAttribute = (key) => {
+    if (points < 0 || person.attributes[key] >= 15) {
+      return;
+    } else {
+      setPoints((prevPoints) => prevPoints - 1);
+    }
     setPerson((prev) => ({
       ...prev,
       attributes: {
         ...prev.attributes,
-        [key]: (prev.attributes[key] || 0) + 1,
+        [key]: Math.min(15, (prev.attributes[key] || 0) + 1),
       },
     }));
   };
 
   const removeAttribute = (key) => {
+    if (person.attributes[key] <= 8) {
+      return;
+    }
+    setPoints((prevPoints) => prevPoints + 1);
     setPerson((prev) => ({
       ...prev,
       attributes: {
         ...prev.attributes,
-        [key]: Math.max(0, (prev.attributes[key] || 0) - 1),
+        [key]: Math.max(8, (prev.attributes[key] || 0) - 1),
       },
     }));
   };
@@ -57,6 +69,7 @@ const TableAbility = ({ person, add, setPerson }) => {
             )}
           </div>
         ))}
+        {add && <p>Pontos restantes: {points}</p>}
       </div>
     </>
   );

@@ -23,12 +23,12 @@ const CreateChar = () => {
     level: 1,
     class: "",
     attributes: {
-      strength: 0,
-      dexterity: 0,
-      constitution: 0,
-      intelligence: 0,
-      wisdom: 0,
-      charisma: 0,
+      strength: 8,
+      dexterity: 8,
+      constitution: 8,
+      intelligence: 8,
+      wisdom: 8,
+      charisma: 8,
     },
   });
 
@@ -74,7 +74,7 @@ const CreateChar = () => {
         </div>
 
         <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
-          <ContPerson person={person} setPerson={setPerson} />
+          <ContPerson person={person} />
         </div>
       </div>
     </>
