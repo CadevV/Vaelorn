@@ -9,7 +9,7 @@ const BtnAside = ({ name, setOpenPage }) => {
       const classes = await getClassesApi();
       setOpenPage({ name: name, class: classes.results });
     } else if (name === "Atributos") {
-      setOpenPage({ name: name });
+      setOpenPage({ name: name, tabel: true });
     } else {
         setOpenPage({ name: name });
     }

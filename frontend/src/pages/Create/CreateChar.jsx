@@ -30,6 +30,14 @@ const CreateChar = () => {
       wisdom: 8,
       charisma: 8,
     },
+    modifiers: {
+      strength: 0,
+      dexterity: 0,
+      constitution: 0,
+      intelligence: 0,
+      wisdom: 0,
+      charisma: 0,
+    },
   });
 
   const [points, setPoints] = useState(27);
@@ -78,7 +86,7 @@ const CreateChar = () => {
         </div>
 
         <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
-          <ContPerson person={person} />
+          <ContPerson person={person} setPerson={setPerson} />
         </div>
       </div>
     </>

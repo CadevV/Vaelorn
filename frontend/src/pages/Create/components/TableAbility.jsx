@@ -13,9 +13,13 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
   const addAttribute = (key) => {
     if (points <= 0 || person.attributes[key] >= 15) {
       return;
+    }
+    if (person.attributes[key] >= 13) {
+      setPoints((prevPoints) => prevPoints - 2);
     } else {
       setPoints((prevPoints) => prevPoints - 1);
     }
+
     setPerson((prev) => ({
       ...prev,
       attributes: {
@@ -29,7 +33,12 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
     if (person.attributes[key] <= 8) {
       return;
     }
-    setPoints((prevPoints) => prevPoints + 1);
+    if (person.attributes[key] > 13) {
+      setPoints((prevPoints) => prevPoints + 2);
+    } else {
+      setPoints((prevPoints) => prevPoints + 1);
+    }
+
     setPerson((prev) => ({
       ...prev,
       attributes: {
@@ -45,7 +54,15 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
         {attributes.map((attr) => (
           <div key={attr.key} className="flex w-full justify-between">
             <p className="flex w-full justify-between border border-gray-500 p-2">
-              {attr.name}: <span>{person.attributes[attr.key]}</span>
+              {attr.name}:
+              <span className="align-center max-1/4 flex min-w-1/4 justify-center gap-2">
+                <span className="flex min-w-1/4 justify-center">
+                  {person.attributes[attr.key]}
+                </span>
+                <span className="flex min-w-1/2 justify-center border-l border-gray-50 text-yellow-500">
+                  {person.modifiers[attr.key]}
+                </span>
+              </span>
             </p>
             {add && (
               <>

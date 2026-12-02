@@ -1,6 +1,25 @@
+import { useEffect } from "react";
 import TableAbility from "./TableAbility";
+import { getAbilityModifier } from "../../../game/calcAbility";
 
-const ContPerson = ({ person }) => {
+const ContPerson = ({ person, setPerson }) => {
+  useEffect(() => {
+    const abilityModifier = () => {
+      const newModifiers = {};
+      for (const attr in person.attributes) {
+        newModifiers[attr] = getAbilityModifier(person.attributes[attr]);
+      }
+      setPerson((prev) => ({
+        ...prev,
+        modifiers: newModifiers,
+      }));
+
+      console.log("Modificadores atualizados:", newModifiers);
+    };
+
+    abilityModifier();
+  }, [person.attributes, setPerson]);
+
   return (
     <>
       <div className="flex justify-between gap-2">
@@ -10,8 +29,12 @@ const ContPerson = ({ person }) => {
         </div>
 
         <div className="flex w-1/2 flex-col items-end gap-2">
-          <h3>Nível: {person.level}</h3>
-            <TableAbility person={person} />
+          <div className="flex w-3/4 justify-between">
+            <h3>Nível: {person.level}</h3>
+            <h3>Bonus</h3>
+          </div>
+
+          <TableAbility person={person} />
         </div>
       </div>
 

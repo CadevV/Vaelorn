@@ -53,10 +53,12 @@ const ContPage = ({ openPage, setPerson, setBtns, person, points, setPoints }) =
               </li>
             ))}
           </ul>
-        ) : (
+        ) : openPage.tabel ? (
           <div className="mt-4 flex flex-col gap-2">
             <TableAbility person={person} add setPerson={setPerson} points={points} setPoints={setPoints} />
           </div>
+        ) : (
+          <p className="mt-4">Selecione uma opção no menu lateral.</p>
         )}
       </div>
     </>
