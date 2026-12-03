@@ -1,4 +1,5 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
+import { d4 } from "../../../game/dices";
 import { getClassesQueryApi } from "../../../services/apiRpg";
 import TableAbility from "./TableAbility";
 
@@ -36,6 +37,10 @@ const ContPage = ({
     } else {
       setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     }
+
+    const dadoTeste = d4()
+
+    console.log(dadoTeste)
   }
 
   return (
