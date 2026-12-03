@@ -35,11 +35,29 @@ const ContPage = ({
     }));
 
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
+    setPerson((prev) => ({
+      ...prev,
+      infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
+    }));
 
     if (classQuery.spells && classQuery.spells.length > 0) {
       setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
+      setPerson((prev) => ({
+        ...prev,
+        infoSpell: {
+          ...prev.infoSpell,
+          attrCon: classQuery.spellcasting.spellcasting_ability.index,
+          spell: true,
+        },
+      }));
+
+      console.log(person);
     } else {
       setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
+      setPerson((prev) => ({
+        ...prev,
+        infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
+      }));
     }
 
     const subClass = subclass(classSelect, person.level);
@@ -108,8 +126,8 @@ const ContPage = ({
               </li>
             ))}
           </ul>
-        ) : openPage.magias && (
-          <BoxSpells person={person} />
+        ) : (
+          openPage.magias && <BoxSpells person={person} />
         )}
       </div>
     </>

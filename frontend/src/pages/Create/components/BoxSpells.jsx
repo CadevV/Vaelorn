@@ -5,25 +5,31 @@ import { useEffect, useState } from "react";
 
 const BoxSpells = ({ person }) => {
   const [open, setOpen] = useState({ truque: false });
-  const [infos, setInfos] = useState({infoTruque: ""})
+  const [infos, setInfos] = useState({ infoTruque: "" });
   const [magias, setMagias] = useState({ truques: [] });
 
   useEffect(() => {
     async function infosPage() {
-        const infoDesc = await getClassesQueryApi(person.class)
+      const infoDesc = await getClassesQueryApi(person.class);
 
-        setInfos((prev) => ({...prev, infoTruque: infoDesc.spellcasting.info[0].desc}))
+      setInfos((prev) => ({
+        ...prev,
+        infoTruque: infoDesc.spellcasting.info[0].desc,
+      }));
     }
-    infosPage()
+    async function pegarTruque() {
+      const truques = await getSpells(person.class, 0);
+
+      setMagias((prev) => ({ ...prev, truques: truques }));
+    }
+
+    pegarTruque();
+
+    infosPage();
   }, [person.class]);
 
-  async function pegarTruque() {
-    const truques = await getSpells(person.class, 0);
-
-    setMagias((prev) => ({ ...prev, truques: truques }));
-    setOpen((prev) => ({ ...prev, truque: !prev.truque }));
-
-    console.log(magias);
+  function abrirAba(aba){
+    setOpen((prev) => ({...prev, [aba]: !prev[aba]}))
   }
 
   return (
@@ -35,7 +41,7 @@ const BoxSpells = ({ person }) => {
         <div>
           <button
             className="relative mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border p-1"
-            onClick={pegarTruque}
+            onClick={() => abrirAba('truque')}
           >
             Truques
             <span className="absolute right-1">
@@ -50,7 +56,7 @@ const BoxSpells = ({ person }) => {
                   initial={{ y: -100 }}
                   animate={{ y: 0 }}
                   exit={{ y: -200 }}
-                  className="flex h-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-t-0"
+                  className="flex h-full flex-wrap items-center justify-center gap-2 overflow-y-auto rounded-2xl border border-t-0"
                 >
                   {magias.truques.map((cantrip) => {
                     return (

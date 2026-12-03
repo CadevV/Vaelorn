@@ -1,5 +1,9 @@
 import { dice } from "./dices"
 
+export const calcProfi = (level) =>{
+    return Math.ceil(1 + Math.ceil(level/4))
+}
+
 export const calcLife = (lifeDice, level, modCon) =>{
     if(level == 1){
         const life = lifeDice + modCon
@@ -16,4 +20,8 @@ export const calcLife = (lifeDice, level, modCon) =>{
 
 export const calcDef = (dex) =>{
     return 10 + dex
+}
+
+export const calcCd = (modConjuration, profi) =>{
+    return 8 + modConjuration + profi
 }

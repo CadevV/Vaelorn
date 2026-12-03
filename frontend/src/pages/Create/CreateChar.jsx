@@ -23,11 +23,13 @@ const CreateChar = () => {
     level: 1,
     class: "",
     subclass: "",
+    profi: 2,
     lifeDice: 0,
     life: 0,
     lifeMax: 0,
     lifeTemp: 0,
     def: 0,
+    infoSpell: { cd: 8, attrCon: "", spell: false },
     attributes: {
       str: 8,
       dex: 8,

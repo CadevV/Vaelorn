@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import TableAbility from "./TableAbility";
 import { getAbilityModifier, getFinalAbility } from "../../../game/calcAbility";
-import { calcDef, calcLife } from "../../../game/calcPerson";
+import { calcCd, calcDef, calcLife, calcProfi } from "../../../game/calcPerson";
 
 const ContPerson = ({ person, setPerson }) => {
   useEffect(() => {
@@ -16,9 +16,11 @@ const ContPerson = ({ person, setPerson }) => {
 
         newModifiers[attr] = getAbilityModifier(finalAbility);
       }
-      
-      const life = calcLife(person.lifeDice, person.level, newModifiers.con)
-      const defesa = calcDef(newModifiers.dex)
+
+      const proficiencia = calcProfi(person.level);
+      const life = calcLife(person.lifeDice, person.level, newModifiers.con);
+      const defesa = calcDef(newModifiers.dex);
+      const cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
 
       setPerson((prev) => ({
         ...prev,
@@ -26,11 +28,19 @@ const ContPerson = ({ person, setPerson }) => {
         lifeMax: life,
         def: defesa,
         modifiers: newModifiers,
+        infoSpell: { ...prev.infoSpell, cd: cd },
       }));
     };
 
     buildPlayer();
-  }, [person.racialBonus, person.lifeDice , person.attributes, setPerson, person.level]);
+  }, [
+    person.racialBonus,
+    person.lifeDice,
+    person.attributes,
+    setPerson,
+    person.level,
+    person.infoSpell.attrCon,
+  ]);
 
   return (
     <>
@@ -42,9 +52,28 @@ const ContPerson = ({ person, setPerson }) => {
             {person.subclass && <h3>Subclass: {person.subclass}</h3>}
           </div>
 
-          <div>
-            {person.class ? <h3>Vida: {person.life}/{person.lifeMax}</h3> : <h3>Vida: Não Definida</h3>}
-            <h3>Defesa: {person.def} </h3>  
+          <div className="flex flex-col gap-3">
+            <div>
+              {person.class ? (
+                <h3>
+                  Vida: {person.life}/{person.lifeMax}
+                </h3>
+              ) : (
+                <h3>Vida: Não Definida</h3>
+              )}
+              <h3>Defesa: {person.def} </h3>
+              <h3>Proficiencia: {person.profi}</h3>
+            </div>
+
+            {person.infoSpell.spell && (
+              <>
+                <div className="flex flex-col gap-1 rounded-lg border p-1">
+                  <h3>Magias/Truques</h3>
+                  <h4>cd: {person.infoSpell.cd}</h4>
+                  <h4>Atributo de conjuração: {person.infoSpell.attrCon}</h4>
+                </div>
+              </>
+            )}
           </div>
         </div>
 
