@@ -30,13 +30,21 @@ const CreateChar = () => {
       wis: 8,
       cha: 8,
     },
+    racialBonus: {
+      str: 0,
+      dex: 0,
+      con: 0,
+      int: 0,
+      wis: 0,
+      cha: 0,
+    },
     modifiers: {
-      strength: -1,
-      dexterity: -1,
-      constitution: -1,
-      intelligence: -1,
-      wisdom: -1,
-      charisma: -1,
+      str: -1,
+      dex: -1,
+      con: -1,
+      int: -1,
+      wis: -1,
+      cha: -1,
     },
   });
 

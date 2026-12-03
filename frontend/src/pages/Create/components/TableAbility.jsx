@@ -1,5 +1,4 @@
 import { Minus, Plus } from "lucide-react";
-import { useEffect } from "react";
 
 const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
   const attributes = [
@@ -10,21 +9,6 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
     { name: "Sabedoria", value: person.attributes.wis, key: "wis" },
     { name: "Carisma", value: person.attributes.cha, key: "cha" },
   ];
-  useEffect(() => {
-    function addBonus() {
-      setPerson((prev) => ({
-        ...prev,
-        attributes: {
-          ...prev.attributes,
-          [prev.attributes.bonusAttr]:
-            prev.attributes[prev.attributes.bonusAttr] + prev.attributes.bonus,
-        },
-      }));
-    }
-
-    addBonus();
-  }, [setPerson]);
-
   const addAttribute = (key) => {
     if (points <= 0 || person.attributes[key] >= 15) {
       return;
@@ -43,8 +27,8 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
       attributes: {
         ...prev.attributes,
         [key]: Math.min(
-          17,
-          (attributes.find((attr) => attr.key === key).value || 0) + 1,
+          15,
+          (prev.attributes[key]) + 1,
         ),
       },
     }));
@@ -78,7 +62,7 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
               {attr.name}:
               <span className="align-center max-1/4 flex min-w-1/4 justify-center gap-2">
                 <span className="flex min-w-1/4 justify-center">
-                  {person.attributes[attr.key]}
+                  {person.attributes[attr.key] + (person.racialBonus[attr.key] ?? 0)}
                 </span>
                 <span className="flex min-w-1/2 justify-center border-l border-gray-50 text-yellow-500">
                   {person.modifiers[attr.key]}

@@ -7,5 +7,26 @@ export const getAbilityModifier = (abilityScore) => {
 export const getRaceAbilityModifiers = async (race) => {
   const dados = await getRacesQueryApi(race);
 
-  return dados.ability_bonuses[0];
+  let valoresBonus = {
+  }
+
+  for(const bonus in dados.ability_bonuses) {
+    const name = dados.ability_bonuses[bonus].ability_score.index
+
+    const bonusRace = dados.ability_bonuses[bonus].bonus
+
+
+    valoresBonus ={
+      ...valoresBonus,
+      [name]: bonusRace
+    }
+  }
+
+  console.log(valoresBonus);
+
+  return valoresBonus;
+};
+
+export const getFinalAbility = (key, attribute, bonus) => {
+  return attribute[key] + (bonus[key] || 0);
 };

@@ -11,23 +11,16 @@ const ContPage = ({
   setPoints,
 }) => {
   async function selectRace(raceSelect) {
-    setPerson((prev) => ({ ...prev, race: raceSelect }));
     console.log("Raça selecionada:", raceSelect);
 
     const data = await getRaceAbilityModifiers(raceSelect);
 
     setPerson((prev) => ({
       ...prev,
-      attributes: {
-        bonutAttr: data.ability_score.index,
-        bonus: data.bonus,
-        str: 8,
-        dex: 8,
-        con: 8,
-        int: 8,
-        wis: 8,
-        cha: 8,
-      },
+      race: raceSelect,
+      racialBonus: {
+        data
+      }
     }));
   }
 
