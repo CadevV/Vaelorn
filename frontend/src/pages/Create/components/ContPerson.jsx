@@ -28,6 +28,7 @@ const ContPerson = ({ person, setPerson }) => {
         lifeMax: life,
         def: defesa,
         modifiers: newModifiers,
+        profi: proficiencia,
         infoSpell: { ...prev.infoSpell, cd: cd },
       }));
     };
