@@ -1,4 +1,8 @@
-import { getClassesApi, getClassesQueryApi, getRacesApi } from "../../../services/apiRpg";
+import {
+  getClassesApi,
+  getClassesQueryApi,
+  getRacesApi,
+} from "../../../services/apiRpg";
 
 const BtnAside = ({ name, setOpenPage, person }) => {
   async function alterPage() {
@@ -11,10 +15,10 @@ const BtnAside = ({ name, setOpenPage, person }) => {
     } else if (name === "Atributos") {
       setOpenPage({ name: name, tabel: true });
     } else if (name === "Subclass") {
-      const subclass = await getClassesQueryApi(person.class)
+      const subclass = await getClassesQueryApi(person.class);
       setOpenPage({ name: name, subclass: subclass.subclasses });
-    } else {
-      setOpenPage({ name: name });
+    } else if (name === "Magias") {
+      setOpenPage({ name: name, magias: true });
     }
   }
 

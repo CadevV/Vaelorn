@@ -1,6 +1,7 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
 import { subclass } from "../../../game/class";
 import { getClassesQueryApi } from "../../../services/apiRpg";
+import BoxSpells from "./BoxSpells";
 import TableAbility from "./TableAbility";
 
 const ContPage = ({
@@ -22,7 +23,7 @@ const ContPage = ({
   }
 
   async function selectClass(classSelect) {
-    setPerson((prev) => ({ ...prev, class: classSelect }));
+    setPerson((prev) => ({ ...prev, class: classSelect, subclass: "" }));
 
     const classQuery = await getClassesQueryApi(classSelect);
 
@@ -54,7 +55,7 @@ const ContPage = ({
   function selectSubclass(subclass) {
     setPerson((prev) => ({
       ...prev,
-      subclass: subclass
+      subclass: subclass,
     }));
   }
   return (
@@ -107,8 +108,8 @@ const ContPage = ({
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-4">Selecione uma opção no menu lateral.</p>
+        ) : openPage.magias && (
+          <BoxSpells person={person} />
         )}
       </div>
     </>
