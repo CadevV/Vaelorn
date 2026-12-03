@@ -27,8 +27,6 @@ const ContPerson = ({ person, setPerson }) => {
         def: defesa,
         modifiers: newModifiers,
       }));
-
-      console.log("Modificadores atualizados:", newModifiers);
     };
 
     buildPlayer();

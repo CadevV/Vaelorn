@@ -11,8 +11,6 @@ const ContPage = ({
   setPoints,
 }) => {
   async function selectRace(raceSelect) {
-    console.log("Raça selecionada:", raceSelect);
-
     const data = await getRaceAbilityModifiers(raceSelect);
 
     setPerson((prev) => ({
@@ -24,7 +22,6 @@ const ContPage = ({
 
   async function selectClass(classSelect) {
     setPerson((prev) => ({ ...prev, class: classSelect }));
-    console.log("Classe selecionada:", classSelect);
 
     const classQuery = await getClassesQueryApi(classSelect);
 
@@ -34,8 +31,6 @@ const ContPage = ({
       ...prev,
       lifeDice: lifeDice
     }))
-
-    console.log("Consulta de classe:", classQuery);
 
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
 

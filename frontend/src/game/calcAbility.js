@@ -22,8 +22,6 @@ export const getRaceAbilityModifiers = async (race) => {
     }
   }
 
-  console.log(valoresBonus);
-
   return valoresBonus;
 };
 

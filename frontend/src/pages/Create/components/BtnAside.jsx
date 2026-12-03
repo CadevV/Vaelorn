@@ -11,7 +11,7 @@ const BtnAside = ({ name, setOpenPage }) => {
     } else if (name === "Atributos") {
       setOpenPage({ name: name, tabel: true });
     } else {
-        setOpenPage({ name: name });
+      setOpenPage({ name: name });
     }
   }
 
