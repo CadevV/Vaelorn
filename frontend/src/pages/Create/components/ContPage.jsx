@@ -1,5 +1,4 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
-import { d4 } from "../../../game/dices";
 import { getClassesQueryApi } from "../../../services/apiRpg";
 import TableAbility from "./TableAbility";
 
@@ -28,6 +27,14 @@ const ContPage = ({
     console.log("Classe selecionada:", classSelect);
 
     const classQuery = await getClassesQueryApi(classSelect);
+
+    const lifeDice = classQuery.hit_die
+
+    setPerson((prev) =>({
+      ...prev,
+      lifeDice: lifeDice
+    }))
+
     console.log("Consulta de classe:", classQuery);
 
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
@@ -37,10 +44,6 @@ const ContPage = ({
     } else {
       setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     }
-
-    const dadoTeste = d4()
-
-    console.log(dadoTeste)
   }
 
   return (

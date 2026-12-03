@@ -22,6 +22,11 @@ const CreateChar = () => {
     race: "",
     level: 1,
     class: "",
+    lifeDice: 0,
+    life: 0,
+    lifeMax: 0,
+    lifeTemp: 0,
+    def: 0,
     attributes: {
       str: 8,
       dex: 8,

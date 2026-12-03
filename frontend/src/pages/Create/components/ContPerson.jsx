@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import TableAbility from "./TableAbility";
 import { getAbilityModifier, getFinalAbility } from "../../../game/calcAbility";
+import { calcDef, calcLife } from "../../../game/calcPerson";
 
 const ContPerson = ({ person, setPerson }) => {
   useEffect(() => {
-    const abilityModifier = () => {
+    const buildPlayer = () => {
       const newModifiers = {};
       for (const attr in person.attributes) {
         const finalAbility = getFinalAbility(
@@ -15,23 +16,37 @@ const ContPerson = ({ person, setPerson }) => {
 
         newModifiers[attr] = getAbilityModifier(finalAbility);
       }
+      
+      const life = calcLife(person.lifeDice, person.level, person.modifiers.con)
+      const defesa = calcDef(newModifiers.dex)
+
       setPerson((prev) => ({
         ...prev,
+        life: life,
+        lifeMax: life,
+        def: defesa,
         modifiers: newModifiers,
       }));
 
       console.log("Modificadores atualizados:", newModifiers);
     };
 
-    abilityModifier();
-  }, [person.racialBonus, person.attributes, setPerson]);
+    buildPlayer();
+  }, [person.racialBonus, person.lifeDice , person.attributes, setPerson, person.level, person.modifiers.con]);
 
   return (
     <>
       <div className="flex justify-between gap-2">
         <div className="flex flex-col gap-2">
-          <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
-          <h3>Classe: {person.class ? person.class : "Nenhuma"}</h3>
+          <div className="flex flex-col gap-1">
+            <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
+            <h3>Classe: {person.class ? person.class : "Nenhuma"}</h3>
+          </div>
+
+          <div>
+            {person.class ? <h3>Vida: {person.life}/{person.lifeMax}</h3> : <h3>Vida: Não Definida</h3>}
+            <h3>Defesa: {person.def} </h3>  
+          </div>
         </div>
 
         <div className="flex w-1/2 flex-col items-end gap-2">
