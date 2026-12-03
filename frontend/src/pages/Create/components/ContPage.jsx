@@ -18,9 +18,7 @@ const ContPage = ({
     setPerson((prev) => ({
       ...prev,
       race: raceSelect,
-      racialBonus: {
-        data
-      }
+      racialBonus: data
     }));
   }
 

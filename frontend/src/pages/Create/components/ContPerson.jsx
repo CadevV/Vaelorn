@@ -1,13 +1,19 @@
 import { useEffect } from "react";
 import TableAbility from "./TableAbility";
-import { getAbilityModifier } from "../../../game/calcAbility";
+import { getAbilityModifier, getFinalAbility } from "../../../game/calcAbility";
 
 const ContPerson = ({ person, setPerson }) => {
   useEffect(() => {
     const abilityModifier = () => {
       const newModifiers = {};
       for (const attr in person.attributes) {
-        newModifiers[attr] = getAbilityModifier(person.attributes[attr]);
+        const finalAbility = getFinalAbility(
+          attr,
+          person.attributes,
+          person.racialBonus,
+        );
+
+        newModifiers[attr] = getAbilityModifier(finalAbility);
       }
       setPerson((prev) => ({
         ...prev,
@@ -18,7 +24,7 @@ const ContPerson = ({ person, setPerson }) => {
     };
 
     abilityModifier();
-  }, [person.attributes, setPerson]);
+  }, [person.racialBonus, person.attributes, setPerson]);
 
   return (
     <>
