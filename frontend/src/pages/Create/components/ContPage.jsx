@@ -1,4 +1,5 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
+import { subclass } from "../../../game/class";
 import { getClassesQueryApi } from "../../../services/apiRpg";
 import TableAbility from "./TableAbility";
 
@@ -16,7 +17,7 @@ const ContPage = ({
     setPerson((prev) => ({
       ...prev,
       race: raceSelect,
-      racialBonus: data
+      racialBonus: data,
     }));
   }
 
@@ -25,12 +26,12 @@ const ContPage = ({
 
     const classQuery = await getClassesQueryApi(classSelect);
 
-    const lifeDice = classQuery.hit_die
+    const lifeDice = classQuery.hit_die;
 
-    setPerson((prev) =>({
+    setPerson((prev) => ({
       ...prev,
-      lifeDice: lifeDice
-    }))
+      lifeDice: lifeDice,
+    }));
 
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
 
@@ -39,8 +40,23 @@ const ContPage = ({
     } else {
       setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     }
+
+    const subClass = subclass(classSelect, person.level);
+
+    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
+    if (subClass) {
+      setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
+    } else {
+      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
+    }
   }
 
+  function selectSubclass(subclass) {
+    setPerson((prev) => ({
+      ...prev,
+      subclass: subclass
+    }));
+  }
   return (
     <>
       <div className="flex-1 p-4">
@@ -79,6 +95,18 @@ const ContPage = ({
               setPoints={setPoints}
             />
           </div>
+        ) : openPage.subclass ? (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {openPage.subclass.map((race) => (
+              <li
+                key={race.index}
+                className="flex aspect-square h-1/5 w-1/5 cursor-pointer items-center justify-center rounded-lg border border-yellow-500 bg-gray-300 p-2 text-gray-900 hover:bg-gray-700"
+                onClick={() => selectSubclass(race.index)}
+              >
+                {race.name}
+              </li>
+            ))}
+          </ul>
         ) : (
           <p className="mt-4">Selecione uma opção no menu lateral.</p>
         )}

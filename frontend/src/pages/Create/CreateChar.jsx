@@ -22,6 +22,7 @@ const CreateChar = () => {
     race: "",
     level: 1,
     class: "",
+    subclass: "",
     lifeDice: 0,
     life: 0,
     lifeMax: 0,
@@ -80,6 +81,7 @@ const CreateChar = () => {
                 <BtnAside
                   key={btn.name}
                   name={btn.name}
+                  person={person}
                   setOpenPage={setOpenPage}
                 />
               ))}

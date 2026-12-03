@@ -39,6 +39,7 @@ const ContPerson = ({ person, setPerson }) => {
           <div className="flex flex-col gap-1">
             <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
             <h3>Classe: {person.class ? person.class : "Nenhuma"}</h3>
+            {person.subclass && <h3>Subclass: {person.subclass}</h3>}
           </div>
 
           <div>
