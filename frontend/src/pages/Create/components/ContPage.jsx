@@ -1,14 +1,36 @@
-import { getClassesQueryApi, getRacesQueryApi } from "../../../services/apiRpg";
+import { getRaceAbilityModifiers } from "../../../game/calcAbility";
+import { getClassesQueryApi } from "../../../services/apiRpg";
 import TableAbility from "./TableAbility";
 
-const ContPage = ({ openPage, setPerson, setBtns, person, points, setPoints }) => {
+const ContPage = ({
+  openPage,
+  setPerson,
+  setBtns,
+  person,
+  points,
+  setPoints,
+}) => {
   async function selectRace(raceSelect) {
     setPerson((prev) => ({ ...prev, race: raceSelect }));
     console.log("Raça selecionada:", raceSelect);
 
-    const raceQuery = await getRacesQueryApi(raceSelect);
-    console.log("Consulta de raça:", raceQuery);
+    const data = await getRaceAbilityModifiers(raceSelect);
+
+    setPerson((prev) => ({
+      ...prev,
+      attributes: {
+        bonutAttr: data.ability_score.index,
+        bonus: data.bonus,
+        str: 8,
+        dex: 8,
+        con: 8,
+        int: 8,
+        wis: 8,
+        cha: 8,
+      },
+    }));
   }
+
   async function selectClass(classSelect) {
     setPerson((prev) => ({ ...prev, class: classSelect }));
     console.log("Classe selecionada:", classSelect);
@@ -55,7 +77,13 @@ const ContPage = ({ openPage, setPerson, setBtns, person, points, setPoints }) =
           </ul>
         ) : openPage.tabel ? (
           <div className="mt-4 flex flex-col gap-2">
-            <TableAbility person={person} add setPerson={setPerson} points={points} setPoints={setPoints} />
+            <TableAbility
+              person={person}
+              add
+              setPerson={setPerson}
+              points={points}
+              setPoints={setPoints}
+            />
           </div>
         ) : (
           <p className="mt-4">Selecione uma opção no menu lateral.</p>

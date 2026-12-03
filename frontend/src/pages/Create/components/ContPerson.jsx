@@ -34,7 +34,7 @@ const ContPerson = ({ person, setPerson }) => {
             <h3>Bonus</h3>
           </div>
 
-          <TableAbility person={person} />
+          <TableAbility person={person} setPerson={setPerson} />
         </div>
       </div>
 

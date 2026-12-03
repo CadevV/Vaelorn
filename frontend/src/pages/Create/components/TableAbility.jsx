@@ -1,20 +1,38 @@
 import { Minus, Plus } from "lucide-react";
+import { useEffect } from "react";
 
 const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
   const attributes = [
-    { name: "Força", key: "strength" },
-    { name: "Destreza", key: "dexterity" },
-    { name: "Constituição", key: "constitution" },
-    { name: "Inteligência", key: "intelligence" },
-    { name: "Sabedoria", key: "wisdom" },
-    { name: "Carisma", key: "charisma" },
+    { name: "Força", value: person.attributes.str, key: "str" },
+    { name: "Destreza", value: person.attributes.dex, key: "dex" },
+    { name: "Constituição", value: person.attributes.con, key: "con" },
+    { name: "Inteligência", value: person.attributes.int, key: "int" },
+    { name: "Sabedoria", value: person.attributes.wis, key: "wis" },
+    { name: "Carisma", value: person.attributes.cha, key: "cha" },
   ];
+  useEffect(() => {
+    function addBonus() {
+      setPerson((prev) => ({
+        ...prev,
+        attributes: {
+          ...prev.attributes,
+          [prev.attributes.bonusAttr]:
+            prev.attributes[prev.attributes.bonusAttr] + prev.attributes.bonus,
+        },
+      }));
+    }
+
+    addBonus();
+  }, [setPerson]);
 
   const addAttribute = (key) => {
     if (points <= 0 || person.attributes[key] >= 15) {
       return;
-    }
-    if (person.attributes[key] >= 13) {
+    } else if (person.attributes[key] >= 13) {
+      if (points < 2) {
+        return;
+      }
+
       setPoints((prevPoints) => prevPoints - 2);
     } else {
       setPoints((prevPoints) => prevPoints - 1);
@@ -24,7 +42,10 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
       ...prev,
       attributes: {
         ...prev.attributes,
-        [key]: Math.min(15, (prev.attributes[key] || 0) + 1),
+        [key]: Math.min(
+          17,
+          (attributes.find((attr) => attr.key === key).value || 0) + 1,
+        ),
       },
     }));
   };
