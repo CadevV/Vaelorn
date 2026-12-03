@@ -26,10 +26,7 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
       ...prev,
       attributes: {
         ...prev.attributes,
-        [key]: Math.min(
-          15,
-          (prev.attributes[key]) + 1,
-        ),
+        [key]: Math.min(15, prev.attributes[key] + 1),
       },
     }));
   };
@@ -62,7 +59,8 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
               {attr.name}:
               <span className="align-center max-1/4 flex min-w-1/4 justify-center gap-2">
                 <span className="flex min-w-1/4 justify-center">
-                  {person.attributes[attr.key] + (person.racialBonus[attr.key] ?? 0)}
+                  {person.attributes[attr.key] +
+                    (person.racialBonus[attr.key] ?? 0)}
                 </span>
                 <span className="flex min-w-1/2 justify-center border-l border-gray-50 text-yellow-500">
                   {person.modifiers[attr.key]}

@@ -17,7 +17,7 @@ const ContPerson = ({ person, setPerson }) => {
         newModifiers[attr] = getAbilityModifier(finalAbility);
       }
       
-      const life = calcLife(person.lifeDice, person.level, person.modifiers.con)
+      const life = calcLife(person.lifeDice, person.level, newModifiers.con)
       const defesa = calcDef(newModifiers.dex)
 
       setPerson((prev) => ({
@@ -32,7 +32,7 @@ const ContPerson = ({ person, setPerson }) => {
     };
 
     buildPlayer();
-  }, [person.racialBonus, person.lifeDice , person.attributes, setPerson, person.level, person.modifiers.con]);
+  }, [person.racialBonus, person.lifeDice , person.attributes, setPerson, person.level]);
 
   return (
     <>
