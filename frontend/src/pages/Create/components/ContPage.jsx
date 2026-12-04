@@ -96,7 +96,7 @@ const ContPage = ({
   }
   return (
     <>
-      <div className="flex-1 p-4">
+      <div className="flex-1 p-4 overflow-auto scrollbar-none">
         <h2 className="text-xl font-bold">{openPage.name}</h2>
         {openPage.race ? (
           <ul className="mt-4 flex flex-wrap gap-2">
