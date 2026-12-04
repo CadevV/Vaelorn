@@ -39,6 +39,7 @@ const ContPerson = ({ person, setPerson }) => {
         );
       } else {
         cd = 0;
+        bSpell = 0;
       }
 
       setPerson((prev) => ({
@@ -68,7 +69,7 @@ const ContPerson = ({ person, setPerson }) => {
 
   return (
     <>
-      <div className="flex justify-between gap-2 relative">
+      <div className="relative flex justify-between gap-2">
         <div className="flex flex-1 flex-col gap-2">
           <div className="flex flex-col gap-1">
             <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
@@ -134,7 +135,7 @@ const ContPerson = ({ person, setPerson }) => {
         Criar Personagem
       </button>
 
-      <div className="absolute top-1/2 left-1/2 -translate-1/2 w-full flex justify-center items-center">
+      <div className="absolute top-1/2 left-1/2 flex w-full -translate-1/2 items-center justify-center">
         <AnimatePresence>{openConfirm && <ModalConfirm />}</AnimatePresence>
       </div>
     </>

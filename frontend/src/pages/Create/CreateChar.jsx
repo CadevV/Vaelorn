@@ -1,10 +1,12 @@
-import { X } from "lucide-react";
+import { Ellipsis, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BtnAside from "./components/BtnAside";
 import ContPage from "./components/ContPage";
 import { getRacesApi } from "../../services/apiRpg";
 import ContPerson from "./components/ContPerson";
+import ContInv from "./components/ContInv";
+import ContNav from "./components/ContNav";
 
 const CreateChar = () => {
   const [openPage, setOpenPage] = useState({
@@ -74,6 +76,21 @@ const CreateChar = () => {
 
   const [points, setPoints] = useState(27);
 
+  const [menuPreview, setMenuPreview] = useState([
+    {
+      name: "nav",
+      ativo: true,
+    },
+    {
+      name: "geral",
+      ativo: false,
+    },
+    {
+      name: "inv",
+      ativo: false,
+    },
+  ]);
+
   useEffect(() => {
     const getRaces = async () => {
       const races = await getRacesApi();
@@ -82,6 +99,15 @@ const CreateChar = () => {
 
     getRaces();
   }, [setOpenPage]);
+
+  function menu(aba) {
+    setMenuPreview((prev) =>
+      prev.map((el) => ({
+        ...el,
+        ativo: el.name === aba,
+      })),
+    );
+  }
 
   return (
     <>
@@ -119,11 +145,24 @@ const CreateChar = () => {
         </div>
 
         <div className="flex h-3/4 w-1/2 flex-col rounded-lg border shadow-md shadow-yellow-500">
-          <div className="border-b p-2 bg-yellow-950 shadow-sm shadow-yellow-500 rounded-tr-lg rounded-tl-lg">
+          <div className="relative flex items-center justify-between rounded-tl-lg rounded-tr-lg border-b bg-yellow-950 p-2 shadow-sm shadow-yellow-500">
             <h2>Montagem da Ficha</h2>
+            <button onClick={() => menu("nav")} className="cursor-pointer">
+              <Ellipsis size={26} strokeWidth={3} />
+            </button>
           </div>
-          <div className="flex flex-1 flex-col p-2">
-            <ContPerson person={person} setPerson={setPerson} />
+          <div className="flex h-full flex-1 flex-col p-2">
+            {menuPreview.find((el) => el.name == "nav" && el.ativo == true) ? (
+              <ContNav menu={menu} menuPreview={menuPreview} />
+            ) : menuPreview.find(
+                (el) => el.name == "geral" && el.ativo == true,
+              ) ? (
+              <ContPerson person={person} setPerson={setPerson} />
+            ) : (
+              menuPreview.find(
+                (el) => el.name == "inv" && el.ativo == true,
+              ) && <ContInv />
+            )}
           </div>
         </div>
       </div>
