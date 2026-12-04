@@ -32,6 +32,7 @@ const CreateChar = () => {
     def: 0,
     infoSpell: {
       cd: 8,
+      bonusSpell: 0,
       attrCon: "",
       spell: false,
       spellKnow: { cantrips_known: 0, spell_slots_level_1: 0 },
@@ -117,8 +118,13 @@ const CreateChar = () => {
           </div>
         </div>
 
-        <div className="flex h-3/4 w-1/2 flex-col rounded-lg border p-2 shadow-md shadow-yellow-500">
-          <ContPerson person={person} setPerson={setPerson} />
+        <div className="flex h-3/4 w-1/2 flex-col rounded-lg border shadow-md shadow-yellow-500">
+          <div className="border-b p-2 bg-yellow-950 shadow-sm shadow-yellow-500 rounded-tr-lg rounded-tl-lg">
+            <h2>Montagem da Ficha</h2>
+          </div>
+          <div className="flex flex-1 flex-col p-2">
+            <ContPerson person={person} setPerson={setPerson} />
+          </div>
         </div>
       </div>
     </>

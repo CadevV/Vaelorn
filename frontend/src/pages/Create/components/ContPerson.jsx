@@ -1,7 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import TableAbility from "./TableAbility";
 import { getAbilityModifier, getFinalAbility } from "../../../game/calcAbility";
-import { calcCd, calcDef, calcLife, calcProfi } from "../../../game/calcPerson";
+import {
+  calcBonusSpell,
+  calcCd,
+  calcDef,
+  calcLife,
+  calcProfi,
+} from "../../../game/calcPerson";
+import ModalConfirm from "./ModalConfirm";
+import { AnimatePresence } from "motion/react";
 
 const ContPerson = ({ person, setPerson }) => {
   useEffect(() => {
@@ -21,11 +29,16 @@ const ContPerson = ({ person, setPerson }) => {
       const proficiencia = calcProfi(person.level);
       const life = calcLife(person.lifeDice, person.level, newModifiers.con);
       const defesa = calcDef(newModifiers.dex);
-      let cd
+      let cd;
+      let bSpell;
       if (person.infoSpell.spell) {
         cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
+        bSpell = calcBonusSpell(
+          newModifiers[person.infoSpell.attrCon],
+          proficiencia,
+        );
       } else {
-        cd = 0
+        cd = 0;
       }
 
       setPerson((prev) => ({
@@ -35,7 +48,7 @@ const ContPerson = ({ person, setPerson }) => {
         def: defesa,
         modifiers: newModifiers,
         profi: proficiencia,
-        infoSpell: { ...prev.infoSpell, cd: cd },
+        infoSpell: { ...prev.infoSpell, cd: cd, bonusSpell: bSpell },
       }));
     };
 
@@ -48,13 +61,15 @@ const ContPerson = ({ person, setPerson }) => {
     person.level,
     person.infoSpell.attrCon,
     person.infoSpell.spell,
-    person.subRacialBonus
+    person.subRacialBonus,
   ]);
+
+  const [openConfirm, setOpenConfirm] = useState(false);
 
   return (
     <>
-      <div className="flex justify-between gap-2">
-        <div className="flex flex-col gap-2">
+      <div className="flex justify-between gap-2 relative">
+        <div className="flex flex-1 flex-col gap-2">
           <div className="flex flex-col gap-1">
             <h3>Raça: {person.race ? person.race : "Nenhuma"}</h3>
             {person.subrace && <h3>Subrace: {person.subrace}</h3>}
@@ -80,6 +95,7 @@ const ContPerson = ({ person, setPerson }) => {
                 <div className="flex flex-col gap-1 rounded-lg border p-1">
                   <h3>Magias/Truques</h3>
                   <h4>cd: {person.infoSpell.cd}</h4>
+                  <h4>Bonus de ataque magico: {person.infoSpell.bonusSpell}</h4>
                   <h4>Atributo de conjuração: {person.infoSpell.attrCon}</h4>
                   <h4>Numero de magias Conhecidas</h4>
                   <ul>
@@ -111,9 +127,16 @@ const ContPerson = ({ person, setPerson }) => {
         </div>
       </div>
 
-      <button className="mt-auto rounded-lg border border-yellow-500 p-3 hover:bg-gray-700">
+      <button
+        onClick={() => setOpenConfirm((prev) => !prev)}
+        className="mt-auto rounded-lg border border-yellow-500 p-3 hover:bg-gray-700"
+      >
         Criar Personagem
       </button>
+
+      <div className="absolute top-1/2 left-1/2 -translate-1/2 w-full flex justify-center items-center">
+        <AnimatePresence>{openConfirm && <ModalConfirm />}</AnimatePresence>
+      </div>
     </>
   );
 };

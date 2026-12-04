@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+*{
+    scrollbar-width: none;
+}
+
 #root{
     background-color: #131418;
 }

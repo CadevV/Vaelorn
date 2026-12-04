@@ -25,3 +25,7 @@ export const calcDef = (dex) =>{
 export const calcCd = (modConjuration, profi) =>{
     return 8 + modConjuration + profi
 }
+
+export const calcBonusSpell = (modConjuration, profi) =>{
+    return modConjuration + profi
+}
