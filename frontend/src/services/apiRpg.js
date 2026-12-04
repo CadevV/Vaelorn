@@ -76,14 +76,14 @@ export const getClassesQueryApi = async (classIndex) => {
   }
 };
 
-export const getClassLevelApi = async (classIndex, level) =>{
+export const getClassLevelApi = async (classIndex) =>{
     try {
-    const response = await fetch(`${URL_BASE}/classes/${classIndex}/levels/${level}`);
+    const response = await fetch(`${URL_BASE}/classes/${classIndex}/levels`);
     if (!response.ok) {
       throw new Error("Erro ao buscar detalhes da classe na API");
     }
     const dados = await response.json();
-    return dados;
+    return dados.results;
   } catch (error) {
     console.error("Erro ao buscar detalhes da classe na API:", error);
     throw error;
