@@ -12,6 +12,7 @@ const ContPage = ({
   person,
   points,
   setPoints,
+  setMenuPreview,
 }) => {
   async function selectRace(raceSelect) {
     if (raceSelect === person.race) return;
@@ -74,6 +75,13 @@ const ContPage = ({
       classQuery.spellcasting.level <= person.level
     ) {
       setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
+      setMenuPreview((prev) => [
+        ...prev,
+        {
+          name: "magia",
+          ativo: false,
+        },
+      ]);
       setPerson((prev) => ({
         ...prev,
         infoSpell: {

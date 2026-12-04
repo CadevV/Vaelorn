@@ -7,6 +7,7 @@ import { getRacesApi } from "../../services/apiRpg";
 import ContPerson from "./components/ContPerson";
 import ContInv from "./components/ContInv";
 import ContNav from "./components/ContNav";
+import ContSpell from "./components/ContSpell";
 
 const CreateChar = () => {
   const [openPage, setOpenPage] = useState({
@@ -140,6 +141,7 @@ const CreateChar = () => {
               person={person}
               points={points}
               setPoints={setPoints}
+              setMenuPreview={setMenuPreview}
             />
           </div>
         </div>
@@ -158,6 +160,10 @@ const CreateChar = () => {
                 (el) => el.name == "geral" && el.ativo == true,
               ) ? (
               <ContPerson person={person} setPerson={setPerson} />
+            ) : menuPreview.find(
+                (el) => el.name == "magia" && el.ativo == true,
+              ) && person.infoSpell.spell ? (
+              <ContSpell person={person} />
             ) : (
               menuPreview.find(
                 (el) => el.name == "inv" && el.ativo == true,
