@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import { getFinalAbility } from "../../../game/calcAbility";
 
 const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
   const attributes = [
@@ -59,8 +60,12 @@ const TableAbility = ({ person, add, setPerson, points, setPoints }) => {
               {attr.name}:
               <span className="align-center max-1/4 flex min-w-1/4 justify-center gap-2">
                 <span className="flex min-w-1/4 justify-center">
-                  {person.attributes[attr.key] +
-                    (person.racialBonus[attr.key] ?? 0)}
+                  {getFinalAbility(
+                    attr.key,
+                    person.attributes,
+                    person.racialBonus,
+                    person.subRacialBonus,
+                  )}
                 </span>
                 <span className="flex min-w-1/2 justify-center border-l border-gray-50 text-yellow-500">
                   {person.modifiers[attr.key]}
