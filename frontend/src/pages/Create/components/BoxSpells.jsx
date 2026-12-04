@@ -19,8 +19,10 @@ const BoxSpells = ({ person, setPerson }) => {
       }));
     }
     async function pegarSpells() {
-      const truques = await getSpells(person.class, 0);
-      const magias = await getSpells(person.class, 1);
+      const spells = await getSpells(person.class);
+
+      const truques = spells.filter((spell) => spell.level === 0);
+      const magias = spells.filter((spell) => spell.level === 1);
 
       setMagias((prev) => ({ ...prev, truque: truques, magia: magias }));
     }

@@ -15,7 +15,7 @@ const BarSpells = ({
   const limite = person.infoSpell.spellKnow[tipo] ?? 0;
   const restantes = limite - Object.keys(selecionados).length;
 
-  function selecionarTruque(spell, nameSpell) {
+  function selecionarSpell(spell, nameSpell) {
     setPerson((prev) => {
       const selecionados = { ...prev.spell[aba] };
       const limite = prev.infoSpell.spellKnow[tipo] ?? 0;
@@ -42,7 +42,7 @@ const BarSpells = ({
 
       <h4 className="text-[12px]">{infos}</h4>
       <div>
-        <p>Truques Disponiveis: {restantes}</p>
+        <p>{aba} Disponiveis: {restantes}</p>
         <button
           className="relative mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border p-1"
           onClick={() => abrirAba(aba)}
@@ -69,7 +69,7 @@ const BarSpells = ({
                     <li key={cantrip.index} className="h-20 min-w-1/5">
                       <button
                         onClick={() =>
-                          selecionarTruque(cantrip.index, cantrip.name)
+                          selecionarSpell(cantrip.index, cantrip.name)
                         }
                         className={`flex min-h-full min-w-full cursor-pointer flex-wrap items-center justify-center rounded-md border ${Object.hasOwn(selecionados, cantrip.index) ? "border-yellow-500" : "border-white"} text-[12px]`}
                       >

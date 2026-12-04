@@ -29,7 +29,8 @@ const ContPage = ({
       subclass: "",
       spell: {
         ...prev.spell,
-        truques: {},
+        truque: {},
+        magia: {},
       },
     }));
 
