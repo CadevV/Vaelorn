@@ -5,12 +5,8 @@ import { useEffect, useState } from "react";
 
 const BoxSpells = ({ person, setPerson }) => {
   const [open, setOpen] = useState({ truque: false });
-  const [truques, setTruques] = useState({
-    contador: person.infoSpell.spellKnow.cantrips_known,
-    select: person.infoSpell.spellKnow.cantrips_known,
-  });
   const [infos, setInfos] = useState({ infoTruque: "" });
-  const [magias, setMagias] = useState({ truques: [], truquesSelect: [] });
+  const [magias, setMagias] = useState({ truques: [] });
 
   useEffect(() => {
     async function infosPage() {
@@ -32,38 +28,32 @@ const BoxSpells = ({ person, setPerson }) => {
     infosPage();
   }, [person.class]);
 
-  function selecionarTruque(truque, nameTruque) {
-    if (magias.truquesSelect.length >= truques.select) {
-      limparSeleção();
-      return;
+  const selecionados = person.spell.truques
+
+  const limite = person.infoSpell.spellKnow?.cantrips_known ?? 0;
+
+  const restantes = limite - Object.keys(selecionados).length
+
+function selecionarTruque(truque, nameTruque) {
+  setPerson((prev) => {
+    const selecionados = { ...prev.spell.truques };
+    const limite = prev.infoSpell.spellKnow.cantrips_known ?? 0;
+
+    if (Object.hasOwn(selecionados, truque)) {
+      delete selecionados[truque];
+    } else if (Object.keys(selecionados).length < limite) {
+      selecionados[truque] = nameTruque;
     }
 
-    setMagias((prev) => ({
+    return {
       ...prev,
-      truquesSelect: [...prev.truquesSelect, truque],
-    }));
-
-    setTruques((prev) => ({ ...prev, contador: prev.contador - 1 }));
-
-    setPerson((prev) => ({
-      ...prev,
-      spell: { truques: { [truque]: nameTruque } },
-    }));
-
-    console.log(person);
-  }
-
-  function limparSeleção() {
-    setMagias((prev) => ({
-      ...prev,
-      truquesSelect: [],
-    }));
-
-    setTruques({
-      contador: person.infoSpell.spellKnow.cantrips_known,
-      select: person.infoSpell.spellKnow.cantrips_known,
-    });
-  }
+      spell: {
+        ...prev.spell,
+        truques: selecionados
+      }
+    };
+  });
+}
 
   function abrirAba(aba) {
     setOpen((prev) => ({ ...prev, [aba]: !prev[aba] }));
@@ -76,7 +66,7 @@ const BoxSpells = ({ person, setPerson }) => {
 
         <h4 className="text-[12px]">{infos.infoTruque}</h4>
         <div>
-          <p>Truques Disponiveis: {truques.contador}</p>
+          <p>Truques Disponiveis: {restantes}</p>
           <button
             className="relative mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border p-1"
             onClick={() => abrirAba("truque")}
@@ -103,7 +93,7 @@ const BoxSpells = ({ person, setPerson }) => {
                           onClick={() =>
                             selecionarTruque(cantrip.index, cantrip.name)
                           }
-                          className={`flex min-h-full min-w-full cursor-pointer flex-wrap items-center justify-center rounded-md border ${magias.truquesSelect.find((el) => el === cantrip.index) ? "border-yellow-500" : "border-white"} text-[12px]`}
+                          className={`flex min-h-full min-w-full cursor-pointer flex-wrap items-center justify-center rounded-md border ${Object.hasOwn(selecionados, cantrip.index) ? "border-yellow-500" : "border-white"} text-[12px]`}
                         >
                           {cantrip.name}
                         </button>

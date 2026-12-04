@@ -23,7 +23,15 @@ const ContPage = ({
   }
 
   async function selectClass(classSelect) {
-    setPerson((prev) => ({ ...prev, class: classSelect, subclass: "" }));
+    setPerson((prev) => ({
+      ...prev,
+      class: classSelect,
+      subclass: "",
+      spell: {
+        ...prev.spell,
+        truques: {},
+      },
+    }));
 
     const classQuery = await getClassesQueryApi(classSelect);
 
