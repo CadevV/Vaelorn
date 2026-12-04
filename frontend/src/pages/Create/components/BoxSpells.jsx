@@ -28,32 +28,32 @@ const BoxSpells = ({ person, setPerson }) => {
     infosPage();
   }, [person.class]);
 
-  const selecionados = person.spell.truques
+  const selecionados = person.spell.truques;
 
   const limite = person.infoSpell.spellKnow?.cantrips_known ?? 0;
 
-  const restantes = limite - Object.keys(selecionados).length
+  const restantes = limite - Object.keys(selecionados).length;
 
-function selecionarTruque(truque, nameTruque) {
-  setPerson((prev) => {
-    const selecionados = { ...prev.spell.truques };
-    const limite = prev.infoSpell.spellKnow.cantrips_known ?? 0;
+  function selecionarTruque(truque, nameTruque) {
+    setPerson((prev) => {
+      const selecionados = { ...prev.spell.truques };
+      const limite = prev.infoSpell.spellKnow.cantrips_known ?? 0;
 
-    if (Object.hasOwn(selecionados, truque)) {
-      delete selecionados[truque];
-    } else if (Object.keys(selecionados).length < limite) {
-      selecionados[truque] = nameTruque;
-    }
-
-    return {
-      ...prev,
-      spell: {
-        ...prev.spell,
-        truques: selecionados
+      if (Object.hasOwn(selecionados, truque)) {
+        delete selecionados[truque];
+      } else if (Object.keys(selecionados).length < limite) {
+        selecionados[truque] = nameTruque;
       }
-    };
-  });
-}
+
+      return {
+        ...prev,
+        spell: {
+          ...prev.spell,
+          truques: selecionados,
+        },
+      };
+    });
+  }
 
   function abrirAba(aba) {
     setOpen((prev) => ({ ...prev, [aba]: !prev[aba] }));
