@@ -1,25 +1,28 @@
-import { getRacesQueryApi } from "../services/apiRpg";
+import { getRacesQueryApi, getSubracesApi } from "../services/apiRpg";
 
 export const getAbilityModifier = (abilityScore) => {
   return Math.floor((abilityScore - 10) / 2);
 };
 
-export const getRaceAbilityModifiers = async (race) => {
-  const dados = await getRacesQueryApi(race);
-
-  let valoresBonus = {
+export const getRaceAbilityModifiers = async (race, subrace) => {
+  let dados;
+  if (!subrace) {
+    dados = await getRacesQueryApi(race);
+  } else {
+    dados = await getSubracesApi(race);
   }
 
-  for(const bonus in dados.ability_bonuses) {
-    const name = dados.ability_bonuses[bonus].ability_score.index
+  let valoresBonus = {};
 
-    const bonusRace = dados.ability_bonuses[bonus].bonus
+  for (const bonus in dados.ability_bonuses) {
+    const name = dados.ability_bonuses[bonus].ability_score.index;
 
+    const bonusRace = dados.ability_bonuses[bonus].bonus;
 
-    valoresBonus ={
+    valoresBonus = {
       ...valoresBonus,
-      [name]: bonusRace
-    }
+      [name]: bonusRace,
+    };
   }
 
   return valoresBonus;

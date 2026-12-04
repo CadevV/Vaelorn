@@ -1,5 +1,6 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
 import { subclass } from "../../../game/class";
+import { subrace } from "../../../game/race";
 import { getClassesQueryApi, getClassLevelApi } from "../../../services/apiRpg";
 import BoxSpells from "./BoxSpells";
 import TableAbility from "./TableAbility";
@@ -13,17 +14,26 @@ const ContPage = ({
   setPoints,
 }) => {
   async function selectRace(raceSelect) {
-    const data = await getRaceAbilityModifiers(raceSelect);
+    if (raceSelect === person.race) return;
+
+    const data = await getRaceAbilityModifiers(raceSelect, false);
 
     setPerson((prev) => ({
       ...prev,
       race: raceSelect,
       racialBonus: data,
     }));
+
+    const subraces = await subrace(raceSelect);
+
+    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subraça"));
+    if (subraces) {
+      setBtns((prevBtns) => [...prevBtns, { name: "Subraça" }]);
+    }
   }
 
   async function selectClass(classSelect) {
-    if(classSelect === person.class) return
+    if (classSelect === person.class) return;
 
     setPerson((prev) => ({
       ...prev,
@@ -86,8 +96,6 @@ const ContPage = ({
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
     if (subClass) {
       setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
-    } else {
-      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
     }
   }
 
@@ -97,9 +105,20 @@ const ContPage = ({
       subclass: subclass,
     }));
   }
+
+  async function selectSubrace(subrace) {
+    const data = await getRaceAbilityModifiers(subrace, true);
+
+    setPerson((prev) => ({
+      ...prev,
+      subrace: subrace,
+      subRacialBonus: data,
+    }));
+  }
+
   return (
     <>
-      <div className="flex-1 p-4 overflow-auto scrollbar-none">
+      <div className="flex-1 scrollbar-none overflow-auto p-4">
         <h2 className="text-xl font-bold">{openPage.name}</h2>
         {openPage.race ? (
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -147,9 +166,21 @@ const ContPage = ({
               </li>
             ))}
           </ul>
-        ) : (
-          openPage.magias && <BoxSpells person={person} setPerson={setPerson} />
-        )}
+        ) : openPage.magias ? (
+          <BoxSpells person={person} setPerson={setPerson} />
+        ) : openPage.subrace ? (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {openPage.subrace.map((race) => (
+              <li
+                key={race.index}
+                className="flex aspect-square h-1/5 w-1/5 cursor-pointer items-center justify-center rounded-lg border border-yellow-500 bg-gray-300 p-2 text-gray-900 hover:bg-gray-700"
+                onClick={() => selectSubrace(race.index)}
+              >
+                {race.name}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </>
   );

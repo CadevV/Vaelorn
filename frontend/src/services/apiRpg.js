@@ -105,3 +105,13 @@ export const getSpells = async (classIndex) => {
     throw error;
   }
 };
+
+export const getSubracesApi = async (subrace) =>{
+  try {
+    const response = await fetch(`${URL_BASE}/subraces/${subrace}`)
+  
+    return response
+  } catch (error) {
+    console.log(error)
+  }
+}

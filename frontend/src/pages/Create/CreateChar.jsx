@@ -20,6 +20,7 @@ const CreateChar = () => {
   const [person, setPerson] = useState({
     name: "",
     race: "",
+    subrace: "",
     level: 1,
     class: "",
     subclass: "",
