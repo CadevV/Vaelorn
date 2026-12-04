@@ -1,6 +1,6 @@
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
 import { subclass } from "../../../game/class";
-import { getClassesQueryApi } from "../../../services/apiRpg";
+import { getClassesQueryApi, getClassLevelApi } from "../../../services/apiRpg";
 import BoxSpells from "./BoxSpells";
 import TableAbility from "./TableAbility";
 
@@ -34,13 +34,22 @@ const ContPage = ({
       lifeDice: lifeDice,
     }));
 
+    const classQueryLevel = await getClassLevelApi(classSelect, person.level);
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     setPerson((prev) => ({
       ...prev,
-      infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
+      infoSpell: {
+        ...prev.infoSpell,
+        attrCon: "",
+        spell: false,
+      },
     }));
 
-    if (classQuery.spells && classQuery.spells.length > 0) {
+    if (
+      classQuery.spells &&
+      classQuery.spells.length > 0 &&
+      classQuery.spellcasting.level <= person.level
+    ) {
       setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
       setPerson((prev) => ({
         ...prev,
@@ -48,6 +57,7 @@ const ContPage = ({
           ...prev.infoSpell,
           attrCon: classQuery.spellcasting.spellcasting_ability.index,
           spell: true,
+          spellKnow: classQueryLevel.spellcasting,
         },
       }));
 
@@ -127,7 +137,7 @@ const ContPage = ({
             ))}
           </ul>
         ) : (
-          openPage.magias && <BoxSpells person={person} />
+          openPage.magias && <BoxSpells person={person} setPerson={setPerson} />
         )}
       </div>
     </>

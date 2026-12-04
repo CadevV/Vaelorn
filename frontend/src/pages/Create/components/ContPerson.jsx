@@ -72,6 +72,20 @@ const ContPerson = ({ person, setPerson }) => {
                   <h3>Magias/Truques</h3>
                   <h4>cd: {person.infoSpell.cd}</h4>
                   <h4>Atributo de conjuração: {person.infoSpell.attrCon}</h4>
+                  <h4>Numero de magias Conhecidas</h4>
+                  <ul>
+                    <li>
+                      <h5>
+                        Truques: {person.infoSpell.spellKnow.cantrips_known}
+                      </h5>
+                    </li>
+                    <li>
+                      <h5>
+                        Magias slot 1:{" "}
+                        {person.infoSpell.spellKnow.spell_slots_level_1}
+                      </h5>
+                    </li>
+                  </ul>
                 </div>
               </>
             )}

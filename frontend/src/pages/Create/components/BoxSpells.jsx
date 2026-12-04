@@ -3,10 +3,14 @@ import { getClassesQueryApi, getSpells } from "../../../services/apiRpg";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-const BoxSpells = ({ person }) => {
+const BoxSpells = ({ person, setPerson }) => {
   const [open, setOpen] = useState({ truque: false });
+  const [truques, setTruques] = useState({
+    contador: person.infoSpell.spellKnow.cantrips_known,
+    select: person.infoSpell.spellKnow.cantrips_known,
+  });
   const [infos, setInfos] = useState({ infoTruque: "" });
-  const [magias, setMagias] = useState({ truques: [] });
+  const [magias, setMagias] = useState({ truques: [], truquesSelect: [] });
 
   useEffect(() => {
     async function infosPage() {
@@ -28,8 +32,41 @@ const BoxSpells = ({ person }) => {
     infosPage();
   }, [person.class]);
 
-  function abrirAba(aba){
-    setOpen((prev) => ({...prev, [aba]: !prev[aba]}))
+  function selecionarTruque(truque, nameTruque) {
+    if (magias.truquesSelect.length >= truques.select) {
+      limparSeleção();
+      return;
+    }
+
+    setMagias((prev) => ({
+      ...prev,
+      truquesSelect: [...prev.truquesSelect, truque],
+    }));
+
+    setTruques((prev) => ({ ...prev, contador: prev.contador - 1 }));
+
+    setPerson((prev) => ({
+      ...prev,
+      spell: { truques: { [truque]: nameTruque } },
+    }));
+
+    console.log(person);
+  }
+
+  function limparSeleção() {
+    setMagias((prev) => ({
+      ...prev,
+      truquesSelect: [],
+    }));
+
+    setTruques({
+      contador: person.infoSpell.spellKnow.cantrips_known,
+      select: person.infoSpell.spellKnow.cantrips_known,
+    });
+  }
+
+  function abrirAba(aba) {
+    setOpen((prev) => ({ ...prev, [aba]: !prev[aba] }));
   }
 
   return (
@@ -39,9 +76,10 @@ const BoxSpells = ({ person }) => {
 
         <h4 className="text-[12px]">{infos.infoTruque}</h4>
         <div>
+          <p>Truques Disponiveis: {truques.contador}</p>
           <button
             className="relative mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border p-1"
-            onClick={() => abrirAba('truque')}
+            onClick={() => abrirAba("truque")}
           >
             Truques
             <span className="absolute right-1">
@@ -61,7 +99,12 @@ const BoxSpells = ({ person }) => {
                   {magias.truques.map((cantrip) => {
                     return (
                       <li key={cantrip.index} className="h-20 min-w-1/5">
-                        <button className="flex min-h-full min-w-full cursor-pointer flex-wrap items-center justify-center rounded-md border text-[12px]">
+                        <button
+                          onClick={() =>
+                            selecionarTruque(cantrip.index, cantrip.name)
+                          }
+                          className={`flex min-h-full min-w-full cursor-pointer flex-wrap items-center justify-center rounded-md border ${magias.truquesSelect.find((el) => el === cantrip.index) ? "border-yellow-500" : "border-white"} text-[12px]`}
+                        >
                           {cantrip.name}
                         </button>
                       </li>

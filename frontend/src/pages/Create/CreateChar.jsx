@@ -29,7 +29,13 @@ const CreateChar = () => {
     lifeMax: 0,
     lifeTemp: 0,
     def: 0,
-    infoSpell: { cd: 8, attrCon: "", spell: false },
+    infoSpell: {
+      cd: 8,
+      attrCon: "",
+      spell: false,
+      spellKnow: { cantrips_known: 0, spell_slots_level_1: 0 },
+    },
+    spell: {truques: {}},
     attributes: {
       str: 8,
       dex: 8,
