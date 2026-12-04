@@ -23,6 +23,8 @@ const ContPage = ({
   }
 
   async function selectClass(classSelect) {
+    if(classSelect === person.class) return
+
     setPerson((prev) => ({
       ...prev,
       class: classSelect,

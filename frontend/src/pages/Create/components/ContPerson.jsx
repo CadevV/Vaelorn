@@ -20,7 +20,12 @@ const ContPerson = ({ person, setPerson }) => {
       const proficiencia = calcProfi(person.level);
       const life = calcLife(person.lifeDice, person.level, newModifiers.con);
       const defesa = calcDef(newModifiers.dex);
-      const cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
+      let cd
+      if (person.infoSpell.spell) {
+        cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
+      } else {
+        cd = 0
+      }
 
       setPerson((prev) => ({
         ...prev,
@@ -41,6 +46,7 @@ const ContPerson = ({ person, setPerson }) => {
     setPerson,
     person.level,
     person.infoSpell.attrCon,
+    person.infoSpell.spell
   ]);
 
   return (

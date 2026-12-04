@@ -76,21 +76,21 @@ export const getClassesQueryApi = async (classIndex) => {
   }
 };
 
-export const getClassLevelApi = async (classIndex) =>{
+export const getClassLevelApi = async (classIndex, level) =>{
     try {
-    const response = await fetch(`${URL_BASE}/classes/${classIndex}/levels`);
+    const response = await fetch(`${URL_BASE}/classes/${classIndex}/levels/${level}`);
     if (!response.ok) {
       throw new Error("Erro ao buscar detalhes da classe na API");
     }
     const dados = await response.json();
-    return dados.results;
+    return dados;
   } catch (error) {
     console.error("Erro ao buscar detalhes da classe na API:", error);
     throw error;
   }
 } 
 
-export const getSpells = async (classIndex, level) => {
+export const getSpells = async (classIndex) => {
   try {
     const response = await fetch(`${URL_BASE}/classes/${classIndex}/spells`);
 
@@ -99,7 +99,7 @@ export const getSpells = async (classIndex, level) => {
     }
     const dados = await response.json();
 
-    return dados.results.filter(spell => spell.level === level);
+    return dados.results
   } catch (error) {
     console.error("Erro ao buscar spells na API:", error);
     throw error;
