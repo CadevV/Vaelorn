@@ -36,7 +36,7 @@ const CreateChar = () => {
       spell: false,
       spellKnow: { cantrips_known: 0, spell_slots_level_1: 0 },
     },
-    spell: {truque: {}, magia: {}},
+    spell: { truque: {}, magia: {} },
     attributes: {
       str: 8,
       dex: 8,
@@ -46,6 +46,14 @@ const CreateChar = () => {
       cha: 8,
     },
     racialBonus: {
+      str: 0,
+      dex: 0,
+      con: 0,
+      int: 0,
+      wis: 0,
+      cha: 0,
+    },
+    subRacialBonus: {
       str: 0,
       dex: 0,
       con: 0,

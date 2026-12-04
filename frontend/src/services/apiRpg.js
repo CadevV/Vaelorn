@@ -106,12 +106,19 @@ export const getSpells = async (classIndex) => {
   }
 };
 
-export const getSubracesApi = async (subrace) =>{
+export const getSubracesApi = async (subrace) => {
   try {
-    const response = await fetch(`${URL_BASE}/subraces/${subrace}`)
-  
-    return response
+    const response = await fetch(
+      `${URL_BASE}/subraces/${subrace}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Erro ao buscar sub-raça");
+    }
+
+    return await response.json();
   } catch (error) {
-    console.log(error)
+    console.error(error);
+    throw error;
   }
-}
+};

@@ -12,6 +12,7 @@ const ContPerson = ({ person, setPerson }) => {
           attr,
           person.attributes,
           person.racialBonus,
+          person.subRacialBonus,
         );
 
         newModifiers[attr] = getAbilityModifier(finalAbility);
@@ -46,7 +47,8 @@ const ContPerson = ({ person, setPerson }) => {
     setPerson,
     person.level,
     person.infoSpell.attrCon,
-    person.infoSpell.spell
+    person.infoSpell.spell,
+    person.subRacialBonus
   ]);
 
   return (

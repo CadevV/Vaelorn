@@ -28,6 +28,6 @@ export const getRaceAbilityModifiers = async (race, subrace) => {
   return valoresBonus;
 };
 
-export const getFinalAbility = (key, attribute, bonus) => {
-  return attribute[key] + (bonus[key] || 0);
+export const getFinalAbility = (key, attribute, bonus, subBonus) => {
+  return attribute[key] + (bonus[key] || 0) + (subBonus[key] || 0);
 };
