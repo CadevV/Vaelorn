@@ -1,9 +1,11 @@
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { PlayerContext } from "../../../context/PlayerContext";
 
 const ModalConfirm = ({ setPerson, person, points, btns }) => {
   const [namePlayer, setNamePlayer] = useState("");
   const [feedback, setFeedback] = useState("");
+  const { player, setPlayer } = useContext(PlayerContext);
 
   function pegandoNome(e) {
     setNamePlayer(e.target.value);
@@ -58,8 +60,19 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
       }
     }
 
+    const finalPlayer = {
+      ...person,
+      name: namePlayer.trim(),
+    };
+
+    setPerson(finalPlayer);
+    setPlayer(finalPlayer);
+
+    localStorage.setItem('player', JSON.stringify(player))
+
+    console.log(JSON.parse(localStorage.getItem('player')))
+
     setFeedback("");
-    setPerson((prev) => ({ ...prev, name: namePlayer }));
     setNamePlayer("");
   }
 
