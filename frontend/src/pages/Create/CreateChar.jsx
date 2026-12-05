@@ -8,8 +8,18 @@ import ContPerson from "./components/ContPerson";
 import ContInv from "./components/ContInv";
 import ContNav from "./components/ContNav";
 import ContSpell from "./components/ContSpell";
-import { calcBonusSpell, calcCd, calcDef, calcLife, calcProfi } from "../../game/calcPerson";
-import { getAbilityModifier, getFinalAbility } from "../../game/calcAbility";
+import {
+  calcBonusSpell,
+  calcCd,
+  calcDef,
+  calcLife,
+  calcProfi,
+} from "../../game/calcPerson";
+import {
+  getAbilityModifier,
+  getFinalAbility,
+  savingTeste,
+} from "../../game/calcAbility";
 
 const CreateChar = () => {
   const [openPage, setOpenPage] = useState({
@@ -129,6 +139,21 @@ const CreateChar = () => {
         newModifiers[attr] = getAbilityModifier(finalAbility);
       }
 
+      let newSaving = [];
+
+      for (const i in person.saveTest) {
+        newSaving = [
+          ...newSaving,
+          {
+            ...person.saveTest[i],
+            bonus: savingTeste(
+              person.profi,
+              person.modifiers[person.saveTest[i].index],
+            ),
+          },
+        ];
+      }
+
       const proficiencia = calcProfi(person.level);
       const life = calcLife(person.lifeDice, person.level, newModifiers.con);
       const defesa = calcDef(newModifiers.dex);
@@ -152,6 +177,7 @@ const CreateChar = () => {
         def: defesa,
         modifiers: newModifiers,
         profi: proficiencia,
+        saveTest: newSaving,
         infoSpell: { ...prev.infoSpell, cd: cd, bonusSpell: bSpell },
       }));
     };
@@ -166,6 +192,9 @@ const CreateChar = () => {
     person.infoSpell.attrCon,
     person.infoSpell.spell,
     person.subRacialBonus,
+    person.modifiers,
+    person.profi,
+    person.saveTest,
   ]);
 
   return (
@@ -211,7 +240,7 @@ const CreateChar = () => {
               <Ellipsis size={26} strokeWidth={3} />
             </button>
           </div>
-          <div className="flex h-full flex-1 flex-col p-2 overflow-auto gap-2">
+          <div className="flex h-full flex-1 flex-col gap-2 overflow-auto p-2">
             {menuPreview.find((el) => el.name == "nav" && el.ativo == true) ? (
               <ContNav menu={menu} menuPreview={menuPreview} />
             ) : menuPreview.find(
