@@ -1,4 +1,4 @@
-import { getRaceAbilityModifiers } from "../../../game/calcAbility";
+import { getRaceAbilityModifiers, savingTeste } from "../../../game/calcAbility";
 import { subclass } from "../../../game/class";
 import { subrace } from "../../../game/race";
 import { getClassesQueryApi, getClassLevelApi } from "../../../services/apiRpg";
@@ -52,11 +52,24 @@ const ContPage = ({
     const classQuery = await getClassesQueryApi(classSelect);
 
     const proficiencesQuery = classQuery.proficiencies 
+    const saving = classQuery.saving_throws
     const lifeDice = classQuery.hit_die;
+    let newSaving = []
+
+    for(const i in saving){
+      newSaving = [
+        ...newSaving,
+        {
+          ...saving[i],
+          bonus: savingTeste(person.profi, person.modifiers[saving[i].index]),
+        }
+      ]
+    }
 
     setPerson((prev) => ({
       ...prev,
       proficiencies: proficiencesQuery,
+      saveTest: newSaving,
       lifeDice: lifeDice,
     }));
 

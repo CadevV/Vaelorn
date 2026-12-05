@@ -31,3 +31,7 @@ export const getRaceAbilityModifiers = async (race, subrace) => {
 export const getFinalAbility = (key, attribute, bonus, subBonus) => {
   return attribute[key] + (bonus[key] || 0) + (subBonus[key] || 0);
 };
+
+export const savingTeste = (profi, attrCon) =>{
+  return profi + attrCon
+}

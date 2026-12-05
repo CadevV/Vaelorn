@@ -36,6 +36,7 @@ const CreateChar = () => {
     lifeTemp: 0,
     def: 0,
     proficiencies: [],
+    saveTest: [],
     infoSpell: {
       cd: 8,
       bonusSpell: 0,
