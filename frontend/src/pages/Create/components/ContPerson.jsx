@@ -1,69 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TableAbility from "./TableAbility";
-import { getAbilityModifier, getFinalAbility } from "../../../game/calcAbility";
-import {
-  calcBonusSpell,
-  calcCd,
-  calcDef,
-  calcLife,
-  calcProfi,
-} from "../../../game/calcPerson";
 import ModalConfirm from "./ModalConfirm";
 import { AnimatePresence } from "motion/react";
 
 const ContPerson = ({ person, setPerson }) => {
-  useEffect(() => {
-    const buildPlayer = () => {
-      const newModifiers = {};
-      for (const attr in person.attributes) {
-        const finalAbility = getFinalAbility(
-          attr,
-          person.attributes,
-          person.racialBonus,
-          person.subRacialBonus,
-        );
-
-        newModifiers[attr] = getAbilityModifier(finalAbility);
-      }
-
-      const proficiencia = calcProfi(person.level);
-      const life = calcLife(person.lifeDice, person.level, newModifiers.con);
-      const defesa = calcDef(newModifiers.dex);
-      let cd;
-      let bSpell;
-      if (person.infoSpell.spell) {
-        cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
-        bSpell = calcBonusSpell(
-          newModifiers[person.infoSpell.attrCon],
-          proficiencia,
-        );
-      } else {
-        cd = 0;
-        bSpell = 0;
-      }
-
-      setPerson((prev) => ({
-        ...prev,
-        life: life,
-        lifeMax: life,
-        def: defesa,
-        modifiers: newModifiers,
-        profi: proficiencia,
-        infoSpell: { ...prev.infoSpell, cd: cd, bonusSpell: bSpell },
-      }));
-    };
-
-    buildPlayer();
-  }, [
-    person.racialBonus,
-    person.lifeDice,
-    person.attributes,
-    setPerson,
-    person.level,
-    person.infoSpell.attrCon,
-    person.infoSpell.spell,
-    person.subRacialBonus,
-  ]);
+  
 
   const [openConfirm, setOpenConfirm] = useState(false);
 
@@ -100,11 +41,6 @@ const ContPerson = ({ person, setPerson }) => {
                   <h4>Atributo de conjuração: {person.infoSpell.attrCon}</h4>
                   <h4>Numero de magias Conhecidas</h4>
                   <ul>
-                    <li>
-                      <h5>
-                        Truques: {person.infoSpell.spellKnow.cantrips_known}
-                      </h5>
-                    </li>
                     <li>
                       <h5>
                         Magias slot 1:{" "}

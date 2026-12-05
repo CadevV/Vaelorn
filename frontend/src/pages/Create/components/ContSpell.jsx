@@ -7,12 +7,14 @@ const ContSpell = ({ person }) => {
     <>
       {Object.entries(person.spell).map(([tipo, spells]) => (
         <div key={tipo}>
-          <div className="flex">
-            <h3>{tipo}: </h3>
+          <div className="flex flex-col gap-2 items-center">
+            <h3>{tipo} </h3>
 
-            {Object.entries(spells).map(([index, name]) => (
-              <p key={index}> {name},</p>
-            ))}
+            <div className="flex gap-2">
+              {Object.entries(spells).map(([index, name]) => (
+                <p key={index} className="p-2 border rounded-lg"> {name}</p>
+              ))}
+            </div>
           </div>
         </div>
       ))}

@@ -42,7 +42,9 @@ const BarSpells = ({
 
       <h4 className="text-[12px]">{infos}</h4>
       <div>
-        <p>{aba} Disponiveis: {restantes}</p>
+        <p>
+          {aba} Disponiveis: {restantes}
+        </p>
         <button
           className="relative mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border p-1"
           onClick={() => abrirAba(aba)}
@@ -66,7 +68,10 @@ const BarSpells = ({
               >
                 {magias[aba].map((cantrip) => {
                   return (
-                    <li key={cantrip.index} className="h-20 min-w-1/5">
+                    <li
+                      key={cantrip.index}
+                      className="relative h-20 min-w-1/5"
+                    >
                       <button
                         onClick={() =>
                           selecionarSpell(cantrip.index, cantrip.name)

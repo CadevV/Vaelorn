@@ -51,10 +51,12 @@ const ContPage = ({
 
     const classQuery = await getClassesQueryApi(classSelect);
 
+    const proficiencesQuery = classQuery.proficiencies 
     const lifeDice = classQuery.hit_die;
 
     setPerson((prev) => ({
       ...prev,
+      proficiencies: proficiencesQuery,
       lifeDice: lifeDice,
     }));
 
@@ -69,6 +71,7 @@ const ContPage = ({
       },
     }));
 
+    setMenuPreview((prev) => prev.filter((el) => el.name !== "magia"));
     if (
       classQuery.spells &&
       classQuery.spells.length > 0 &&

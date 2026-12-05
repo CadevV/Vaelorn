@@ -8,6 +8,8 @@ import ContPerson from "./components/ContPerson";
 import ContInv from "./components/ContInv";
 import ContNav from "./components/ContNav";
 import ContSpell from "./components/ContSpell";
+import { calcBonusSpell, calcCd, calcDef, calcLife, calcProfi } from "../../game/calcPerson";
+import { getAbilityModifier, getFinalAbility } from "../../game/calcAbility";
 
 const CreateChar = () => {
   const [openPage, setOpenPage] = useState({
@@ -33,6 +35,7 @@ const CreateChar = () => {
     lifeMax: 0,
     lifeTemp: 0,
     def: 0,
+    proficiencies: [],
     infoSpell: {
       cd: 8,
       bonusSpell: 0,
@@ -110,6 +113,59 @@ const CreateChar = () => {
     );
   }
 
+  useEffect(() => {
+    const buildPlayer = () => {
+      const newModifiers = {};
+      for (const attr in person.attributes) {
+        const finalAbility = getFinalAbility(
+          attr,
+          person.attributes,
+          person.racialBonus,
+          person.subRacialBonus,
+        );
+
+        newModifiers[attr] = getAbilityModifier(finalAbility);
+      }
+
+      const proficiencia = calcProfi(person.level);
+      const life = calcLife(person.lifeDice, person.level, newModifiers.con);
+      const defesa = calcDef(newModifiers.dex);
+      let cd;
+      let bSpell;
+      if (person.infoSpell.spell) {
+        cd = calcCd(newModifiers[person.infoSpell.attrCon], proficiencia);
+        bSpell = calcBonusSpell(
+          newModifiers[person.infoSpell.attrCon],
+          proficiencia,
+        );
+      } else {
+        cd = 0;
+        bSpell = 0;
+      }
+
+      setPerson((prev) => ({
+        ...prev,
+        life: life,
+        lifeMax: life,
+        def: defesa,
+        modifiers: newModifiers,
+        profi: proficiencia,
+        infoSpell: { ...prev.infoSpell, cd: cd, bonusSpell: bSpell },
+      }));
+    };
+
+    buildPlayer();
+  }, [
+    person.racialBonus,
+    person.lifeDice,
+    person.attributes,
+    setPerson,
+    person.level,
+    person.infoSpell.attrCon,
+    person.infoSpell.spell,
+    person.subRacialBonus,
+  ]);
+
   return (
     <>
       <Link
@@ -153,7 +209,7 @@ const CreateChar = () => {
               <Ellipsis size={26} strokeWidth={3} />
             </button>
           </div>
-          <div className="flex h-full flex-1 flex-col p-2">
+          <div className="flex h-full flex-1 flex-col p-2 overflow-auto gap-2">
             {menuPreview.find((el) => el.name == "nav" && el.ativo == true) ? (
               <ContNav menu={menu} menuPreview={menuPreview} />
             ) : menuPreview.find(
@@ -167,7 +223,7 @@ const CreateChar = () => {
             ) : (
               menuPreview.find(
                 (el) => el.name == "inv" && el.ativo == true,
-              ) && <ContInv />
+              ) && <ContInv person={person} />
             )}
           </div>
         </div>
