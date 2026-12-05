@@ -1,6 +1,47 @@
 import { motion } from "motion/react";
+import { useState } from "react";
 
-const ModalConfirm = () => {
+const ModalConfirm = ({ setPerson, person, points }) => {
+  const [namePlayer, setNamePlayer] = useState("");
+  const [feedback, setFeedback] = useState("");
+
+  function pegandoNome(e) {
+    setNamePlayer(e.target.value);
+  }
+
+  function enviarNome() {
+    if (!namePlayer) {
+      setFeedback("Preencha o nome");
+      return;
+    }
+
+    if (!person.class || !person.race) {
+      setFeedback("Alguma Informação Esta Faltando Preencher");
+      return;
+    }
+
+    if (!person.subclass || !person.subrace) {
+      setFeedback("Alguma sub Informação Esta Faltando Preencher");
+      return;
+    }
+
+    if(points < 0){
+      setFeedback("Distribua os pontos de habilidade")
+      return
+    }
+
+    const truques = Object.arguments(person.spell.truque)
+
+    if(person.spellKnow.cantrips_known > truques.length){
+      feedback("Selecione as spell Restantes")
+      return
+    }
+
+    setFeedback("");
+    setPerson((prev) => ({ ...prev, name: namePlayer }));
+    setNamePlayer("");
+  }
+
   return (
     <>
       <motion.div
@@ -22,11 +63,37 @@ const ModalConfirm = () => {
             <label htmlFor="name" className="text-center">
               Entre com o nome
             </label>
-            <input type="text" name="name" className="border-b p-1 outline-0" />
+            <input
+              type="text"
+              name="name"
+              className="border-b p-1 outline-0"
+              onChange={(e) => pegandoNome(e)}
+              value={namePlayer}
+            />
           </div>
 
-          <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:0}} className="flex items-center justify-center p-2">
-            <button className="rounded-3xl bg-amber-950 p-2 shadow-sm shadow-white">Confirmar</button>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0 }}
+            className="flex flex-col items-center justify-center p-2"
+          >
+            <button
+              onClick={enviarNome}
+              className="cursor-pointer rounded-3xl bg-amber-950 p-2 shadow-sm shadow-white transition duration-100 hover:translate-y-1 hover:shadow-none"
+            >
+              Confirmar
+            </button>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0 }}
+              className="text-red-400"
+            >
+              {feedback}
+            </motion.div>
           </motion.div>
         </motion.div>
       </motion.div>

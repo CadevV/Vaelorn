@@ -3,7 +3,7 @@ import TableAbility from "./TableAbility";
 import ModalConfirm from "./ModalConfirm";
 import { AnimatePresence } from "motion/react";
 
-const ContPerson = ({ person, setPerson }) => {
+const ContPerson = ({ person, setPerson, points }) => {
   
 
   const [openConfirm, setOpenConfirm] = useState(false);
@@ -72,7 +72,7 @@ const ContPerson = ({ person, setPerson }) => {
       </button>
 
       <div className="absolute top-1/2 left-1/2 flex w-full -translate-1/2 items-center justify-center">
-        <AnimatePresence>{openConfirm && <ModalConfirm />}</AnimatePresence>
+        <AnimatePresence>{openConfirm && <ModalConfirm setPerson={setPerson} person={person} points={points} />}</AnimatePresence>
       </div>
     </>
   );

@@ -63,7 +63,7 @@ const ContInv = ({ person }) => {
             <ul className="flex flex-col justify-center">
               {person.inventory.length > 0 ? (
                 person.inventory.map((el, index) => (
-                  <li key={el[index]}>{equipaments[el].name}</li>
+                  <li key={index}>{equipaments[el].name}</li>
                 ))
               ) : (
                 <p>Nenhuma</p>

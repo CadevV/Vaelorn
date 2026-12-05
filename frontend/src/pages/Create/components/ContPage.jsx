@@ -52,22 +52,24 @@ const ContPage = ({
 
     const classQuery = await getClassesQueryApi(classSelect);
 
-    const proficiencesQuery = classQuery.proficiencies 
+    const proficiencesQuery = classQuery.proficiencies;
     const lifeDice = classQuery.hit_die;
 
-    const kit = Object.values(kits).find((el)=> el.class.includes(classSelect))
+    const kit = Object.values(kits).find((el) =>
+      el.class.includes(classSelect),
+    );
 
     setPerson((prev) => ({
       ...prev,
       proficiencies: proficiencesQuery,
       savingThrows: classQuery.saving_throws,
       lifeDice: lifeDice,
-      inventory: [...(kit?.items ?? [])]
+      inventory: [...(kit?.items ?? [])],
     }));
 
     const classQueryLevel = await getClassLevelApi(classSelect, person.level);
 
-    const featuresClass = classQueryLevel.features
+    const featuresClass = classQueryLevel.features;
 
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     setPerson((prev) => ({
@@ -118,7 +120,7 @@ const ContPage = ({
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
     if (subClass) {
       setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
-    }
+    } 
   }
 
   function selectSubclass(subclass) {
