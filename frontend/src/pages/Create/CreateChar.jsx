@@ -47,6 +47,7 @@ const CreateChar = () => {
     def: 0,
     proficiencies: [],
     saveTest: [],
+    savingThrows: [],
     infoSpell: {
       cd: 8,
       bonusSpell: 0,
@@ -139,20 +140,10 @@ const CreateChar = () => {
         newModifiers[attr] = getAbilityModifier(finalAbility);
       }
 
-      let newSaving = [];
-
-      for (const i in person.saveTest) {
-        newSaving = [
-          ...newSaving,
-          {
-            ...person.saveTest[i],
-            bonus: savingTeste(
-              person.profi,
-              person.modifiers[person.saveTest[i].index],
-            ),
-          },
-        ];
-      }
+      const newSaving = person.savingThrows.map((el) => ({
+        ...el,
+        bonus: savingTeste(proficiencia, newModifiers[el.index]),
+      }));
 
       const proficiencia = calcProfi(person.level);
       const life = calcLife(person.lifeDice, person.level, newModifiers.con);
@@ -192,9 +183,7 @@ const CreateChar = () => {
     person.infoSpell.attrCon,
     person.infoSpell.spell,
     person.subRacialBonus,
-    person.modifiers,
-    person.profi,
-    person.saveTest,
+    person.savingThrows
   ]);
 
   return (
