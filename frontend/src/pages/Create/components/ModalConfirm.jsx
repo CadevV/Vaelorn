@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 
-const ModalConfirm = ({ setPerson, person, points }) => {
+const ModalConfirm = ({ setPerson, person, points, btns }) => {
   const [namePlayer, setNamePlayer] = useState("");
   const [feedback, setFeedback] = useState("");
 
@@ -10,7 +10,7 @@ const ModalConfirm = ({ setPerson, person, points }) => {
   }
 
   function enviarNome() {
-    if (!namePlayer) {
+    if (!namePlayer.trim()) {
       setFeedback("Preencha o nome");
       return;
     }
@@ -20,21 +20,42 @@ const ModalConfirm = ({ setPerson, person, points }) => {
       return;
     }
 
-    if (!person.subclass || !person.subrace) {
-      setFeedback("Alguma sub Informação Esta Faltando Preencher");
+    const precisaSubrace = btns.some((el) => el.name === "Subraça");
+
+    const precisaSubclass = btns.some((el) => el.name === "Subclass");
+
+    if (precisaSubrace && !person.subrace) {
+      setFeedback("Selecione uma sub-raça");
       return;
     }
 
-    if(points < 0){
-      setFeedback("Distribua os pontos de habilidade")
-      return
+    if (precisaSubclass && !person.subclass) {
+      setFeedback("Selecione uma subclasse");
+      return;
     }
 
-    const truques = Object.arguments(person.spell.truque)
+    if (points !== 0) {
+      setFeedback("Distribua os pontos de habilidade");
+      return;
+    }
 
-    if(person.spellKnow.cantrips_known > truques.length){
-      feedback("Selecione as spell Restantes")
-      return
+    if (person.infoSpell.spell) {
+      const truques = Object.keys(person.spell.truque).length;
+      const magias = Object.keys(person.spell.magia).length;
+
+      const limiteTruques = person.infoSpell.spellKnow.cantrips_known ?? 0;
+
+      const limiteMagias = person.infoSpell.spellKnow.spell_slots_level_1 ?? 0;
+
+      if (truques !== limiteTruques) {
+        setFeedback("Selecione os truques restantes");
+        return;
+      }
+
+      if (magias !== limiteMagias) {
+        setFeedback("Selecione as magias restantes");
+        return;
+      }
     }
 
     setFeedback("");

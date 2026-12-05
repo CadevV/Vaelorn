@@ -236,7 +236,7 @@ const CreateChar = () => {
             ) : menuPreview.find(
                 (el) => el.name == "geral" && el.ativo == true,
               ) ? (
-              <ContPerson person={person} setPerson={setPerson} points={points} />
+              <ContPerson person={person} setPerson={setPerson} points={points} btns={btns} />
             ) : menuPreview.find(
                 (el) => el.name == "magia" && el.ativo == true,
               ) && person.infoSpell.spell ? (
