@@ -74,9 +74,13 @@ const ContPage = ({
     }));
 
     const classQueryLevel = await getClassLevelApi(classSelect, person.level);
+
+    const featuresClass = classQueryLevel.features
+
     setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
     setPerson((prev) => ({
       ...prev,
+      features: featuresClass,
       infoSpell: {
         ...prev.infoSpell,
         attrCon: "",
