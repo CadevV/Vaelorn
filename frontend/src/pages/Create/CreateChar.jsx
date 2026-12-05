@@ -56,6 +56,7 @@ const CreateChar = () => {
       spellKnow: { cantrips_known: 0, spell_slots_level_1: 0 },
     },
     features: [],
+    inventory: [],
     spell: { truque: {}, magia: {} },
     attributes: {
       str: 8,

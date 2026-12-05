@@ -1,3 +1,4 @@
+import { kits } from "../../../data/initialKits";
 import { getRaceAbilityModifiers } from "../../../game/calcAbility";
 import { subclass } from "../../../game/class";
 import { subrace } from "../../../game/race";
@@ -54,11 +55,14 @@ const ContPage = ({
     const proficiencesQuery = classQuery.proficiencies 
     const lifeDice = classQuery.hit_die;
 
+    const kit = Object.values(kits).find((el)=> el.class.includes(classSelect))
+
     setPerson((prev) => ({
       ...prev,
       proficiencies: proficiencesQuery,
       savingThrows: classQuery.saving_throws,
       lifeDice: lifeDice,
+      inventory: [...(kit?.items ?? [])]
     }));
 
     const classQueryLevel = await getClassLevelApi(classSelect, person.level);

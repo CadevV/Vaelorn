@@ -1,3 +1,5 @@
+import { equipaments } from "../../../game/calcEquip";
+
 const ContInv = ({ person }) => {
   return (
     <>
@@ -47,6 +49,21 @@ const ContInv = ({ person }) => {
               {person.features.length > 0 ? (
                 person.features.map((el) => (
                   <li key={el.index}>{el.name}</li>
+                ))
+              ) : (
+                <p>Nenhuma</p>
+              )}
+            </ul>
+          </div>
+
+          <div className="min-h-30 w-1/3 rounded-lg border p-2">
+            <h2 className="text-2xl text-shadow-2xs text-shadow-amber-300">
+              Inventario
+            </h2>
+            <ul className="flex flex-col justify-center">
+              {person.inventory.length > 0 ? (
+                person.inventory.map((el, index) => (
+                  <li key={el[index]}>{equipaments[el].name}</li>
                 ))
               ) : (
                 <p>Nenhuma</p>
