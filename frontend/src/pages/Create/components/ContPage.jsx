@@ -18,23 +18,38 @@ const ContPage = ({
   setLoading,
 }) => {
   async function selectRace(raceSelect) {
-    if (raceSelect === person.race) return;
+    if (loading || raceSelect === person.race) return;
 
-    const data = await getRaceAbilityModifiers(raceSelect, false);
+    setLoading(true);
 
-    setPerson((prev) => ({
-      ...prev,
-      race: raceSelect,
-      subrace: "",
-      racialBonus: data,
-      subRacialBonus: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
-    }));
+    try {
+      const data = await getRaceAbilityModifiers(raceSelect, false);
+      const subraces = await subrace(raceSelect);
 
-    const subraces = await subrace(raceSelect);
+      setPerson((prev) => ({
+        ...prev,
+        race: raceSelect,
+        subrace: "",
+        racialBonus: data,
+        subRacialBonus: {
+          str: 0,
+          dex: 0,
+          con: 0,
+          int: 0,
+          wis: 0,
+          cha: 0,
+        },
+      }));
 
-    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subraça"));
-    if (subraces) {
-      setBtns((prevBtns) => [...prevBtns, { name: "Subraça" }]);
+      setBtns((prevBtns) => {
+        const btns = prevBtns.filter((btn) => btn.name !== "Subraça");
+
+        return subraces ? [...btns, { name: "Subraça" }] : btns;
+      });
+    } catch (error) {
+      console.error("Erro ao selecionar raça:", error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -44,99 +59,92 @@ const ContPage = ({
     setLoading(true);
 
     try {
-      if (classSelect === person.class) return;
-
-      setPerson((prev) => ({
-        ...prev,
-        class: classSelect,
-        subclass: "",
-        spell: {
-          ...prev.spell,
-          truque: {},
-          magia: {},
-        },
-      }));
-
       const classQuery = await getClassesQueryApi(classSelect);
 
-      const proficiencesQuery = classQuery.proficiencies;
-      const lifeDice = classQuery.hit_die;
+      const classQueryLevel = await getClassLevelApi(classSelect, person.level);
 
       const kit = Object.values(kits).find((el) =>
         el.class.includes(classSelect),
       );
 
+      const conjurador = Boolean(
+        classQuery.spells?.length &&
+        classQuery.spellcasting &&
+        classQuery.spellcasting.level <= person.level,
+      );
+
+      const subClass = subclass(classSelect, person.level);
+
+      const attrCon = conjurador
+        ? classQuery.spellcasting.spellcasting_ability.index
+        : "";
+
+      const spellKnow = conjurador
+        ? classQueryLevel.spellcasting
+        : {
+            cantrips_known: 0,
+            spell_slots_level_1: 0,
+          };
+
       setPerson((prev) => ({
         ...prev,
-        proficiencies: proficiencesQuery,
+        class: classSelect,
+        subclass: "",
+        proficiencies: classQuery.proficiencies,
         savingThrows: classQuery.saving_throws,
-        lifeDice: lifeDice,
+        lifeDice: classQuery.hit_die,
         inventory: [...(kit?.items ?? [])],
-      }));
+        features: classQueryLevel.features,
 
-      const classQueryLevel = await getClassLevelApi(classSelect, person.level);
+        spell: {
+          ...prev.spell,
+          truque: {},
+          magia: {},
+        },
 
-      const featuresClass = classQueryLevel.features;
-
-      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
-      setPerson((prev) => ({
-        ...prev,
-        features: featuresClass,
         infoSpell: {
           ...prev.infoSpell,
-          attrCon: "",
-          spell: false,
+          attrCon: attrCon,
+          spell: conjurador,
+          spellKnow: spellKnow,
         },
       }));
+
+      setBtns((prevBtns) => {
+        const btns = prevBtns.filter(
+          (btn) => btn.name !== "Magias" && btn.name !== "Subclass",
+        );
+
+        if (conjurador) {
+          btns.push({ name: "Magias" });
+        }
+
+        if (subClass) {
+          btns.push({ name: "Subclass" });
+        }
+
+        return btns;
+      });
 
       setMenuPreview((prev) => {
         const magiaAtiva = prev.some((el) => el.name === "magia" && el.ativo);
 
-        return prev
+        const menu = prev
           .filter((el) => el.name !== "magia")
           .map((el) => ({
             ...el,
             ativo: magiaAtiva ? el.name === "geral" : el.ativo,
           }));
-      });
-      if (
-        classQuery.spells &&
-        classQuery.spells.length > 0 &&
-        classQuery.spellcasting.level <= person.level
-      ) {
-        setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
-        setMenuPreview((prev) => [
-          ...prev,
-          {
+
+        if (conjurador) {
+          menu.push({
             name: "magia",
             ativo: false,
-          },
-        ]);
-        setPerson((prev) => ({
-          ...prev,
-          infoSpell: {
-            ...prev.infoSpell,
-            attrCon: classQuery.spellcasting.spellcasting_ability.index,
-            spell: true,
-            spellKnow: classQueryLevel.spellcasting,
-          },
-        }));
+          });
+        }
 
-        console.log(person);
-      } else {
-        setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
-        setPerson((prev) => ({
-          ...prev,
-          infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
-        }));
-      }
-
-      const subClass = subclass(classSelect, person.level);
-
-      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
-      if (subClass) {
-        setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
-      }
+        return menu;
+      });
     } catch (error) {
       console.error("Erro ao selecionar classe:", error);
     } finally {
@@ -152,13 +160,23 @@ const ContPage = ({
   }
 
   async function selectSubrace(subrace) {
-    const data = await getRaceAbilityModifiers(subrace, true);
+    if (loading || subrace === person.subrace) return;
 
-    setPerson((prev) => ({
-      ...prev,
-      subrace: subrace,
-      subRacialBonus: data,
-    }));
+    setLoading(true);
+
+    try {
+      const data = await getRaceAbilityModifiers(subrace, true);
+
+      setPerson((prev) => ({
+        ...prev,
+        subrace: subrace,
+        subRacialBonus: data,
+      }));
+    } catch (error) {
+      console.error("Erro ao selecionar sub-raça:", error);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

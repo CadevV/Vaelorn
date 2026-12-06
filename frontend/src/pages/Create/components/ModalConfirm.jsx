@@ -71,6 +71,14 @@ const ModalConfirm = ({
       }
     }
 
+    if (player) {
+      const confirmar = window.confirm(
+        "Já existe um personagem salvo. Deseja substituí-lo?",
+      );
+
+      if (!confirmar) return;
+    }
+
     const finalPlayer = {
       ...person,
       name: namePlayer.trim(),

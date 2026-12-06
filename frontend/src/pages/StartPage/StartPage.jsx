@@ -37,7 +37,7 @@ const StartPage = () => {
             </div>
 
             <p className="m-2 flex h-full items-end text-gray-500">
-              Vaelorn - 0.0.1 - Desenvolvido por -{" "}
+              Vaelorn - v0.1.0 - Desenvolvido por -{" "}
               <span className="text-yellow-700"> CadevV </span>
             </p>
           </div>
