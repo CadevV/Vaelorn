@@ -1,23 +1,15 @@
 import { X } from "lucide-react";
 import { motion } from "motion/react";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { PlayerContext } from "../../../context/PlayerContext";
 import { useNavigate } from "react-router-dom";
 
 const Modal = ({ modal, setModal }) => {
   const { player, setPlayer } = useContext(PlayerContext);
 
-  useEffect(() => {
-    function getPlayer() {
-      setPlayer({ ...JSON.parse(localStorage.getItem("player")) });
-    }
-
-    getPlayer();
-  }, [setPlayer]);
-
   function deleteSave() {
     localStorage.removeItem("player");
-    setPlayer({});
+    setPlayer(null);
   }
 
   const navigate = useNavigate()
@@ -43,7 +35,7 @@ const Modal = ({ modal, setModal }) => {
 
           <h2 className="m-4 text-3xl font-bold uppercase">{modal.nome}</h2>
 
-          {modal.nome == "Carregar Jogo" && player.name ? (
+          {modal.nome == "Carregar Jogo" && player ? (
             <div className="flex w-3/4 justify-between rounded-lg bg-amber-900 p-1 shadow-lg shadow-black">
               <div className="flex flex-col">
                 <p>
@@ -66,7 +58,7 @@ const Modal = ({ modal, setModal }) => {
                 </button>
               </div>
             </div>
-          ) : null}
+          ) : <p>Nenhum Jogo Encontrado</p>}
         </motion.div>
       </div>
     </>

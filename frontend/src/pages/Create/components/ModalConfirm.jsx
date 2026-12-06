@@ -70,14 +70,10 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
     setPerson(finalPlayer);
     setPlayer(finalPlayer);
 
-    localStorage.setItem('player', JSON.stringify(finalPlayer))
-
-    console.log(player)
-
     setFeedback("");
     setNamePlayer("");
 
-    navigate('/final')
+    navigate("/final");
   }
 
   return (
