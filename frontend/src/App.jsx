@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom"
 import StartPage from "./pages/StartPage/StartPage"
 import CreateChar from "./pages/Create/CreateChar"
+import FinalPerson from "./pages/FinalPerson/FinalPerson"
 
 const App = () => {
   return (
@@ -8,6 +9,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<StartPage />} />
         <Route path="/create" element={<CreateChar />} />
+        <Route path="/final" element={<FinalPerson />} />
       </Routes>
     </>
   )

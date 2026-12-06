@@ -97,11 +97,11 @@ const CreateChar = () => {
   const [menuPreview, setMenuPreview] = useState([
     {
       name: "nav",
-      ativo: true,
+      ativo: false,
     },
     {
       name: "geral",
-      ativo: false,
+      ativo: true,
     },
     {
       name: "inv",

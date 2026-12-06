@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useContext, useState } from "react";
 import { PlayerContext } from "../../../context/PlayerContext";
+import { useNavigate } from "react-router-dom";
 
 const ModalConfirm = ({ setPerson, person, points, btns }) => {
   const [namePlayer, setNamePlayer] = useState("");
@@ -10,6 +11,7 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
   function pegandoNome(e) {
     setNamePlayer(e.target.value);
   }
+  const navigate = useNavigate();
 
   function enviarNome() {
     if (!namePlayer.trim()) {
@@ -68,12 +70,14 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
     setPerson(finalPlayer);
     setPlayer(finalPlayer);
 
-    localStorage.setItem('player', JSON.stringify(player))
+    localStorage.setItem('player', JSON.stringify(finalPlayer))
 
-    console.log(JSON.parse(localStorage.getItem('player')))
+    console.log(player)
 
     setFeedback("");
     setNamePlayer("");
+
+    navigate('/final')
   }
 
   return (
