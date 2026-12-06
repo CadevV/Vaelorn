@@ -3,7 +3,14 @@ import TableAbility from "./TableAbility";
 import ModalConfirm from "./ModalConfirm";
 import { AnimatePresence } from "motion/react";
 
-const ContPerson = ({ person, setPerson, points, btns }) => {
+const ContPerson = ({
+  person,
+  setPerson,
+  points,
+  btns,
+  loading,
+  setLoading,
+}) => {
   const [openConfirm, setOpenConfirm] = useState(false);
 
   return (
@@ -77,6 +84,8 @@ const ContPerson = ({ person, setPerson, points, btns }) => {
               person={person}
               points={points}
               btns={btns}
+              loading={loading}
+              setLoading={setLoading}
             />
           )}
         </AnimatePresence>

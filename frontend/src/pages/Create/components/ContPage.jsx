@@ -14,6 +14,8 @@ const ContPage = ({
   points,
   setPoints,
   setMenuPreview,
+  loading,
+  setLoading,
 }) => {
   async function selectRace(raceSelect) {
     if (raceSelect === person.race) return;
@@ -37,90 +39,109 @@ const ContPage = ({
   }
 
   async function selectClass(classSelect) {
-    if (classSelect === person.class) return;
+    if (loading || classSelect === person.class) return;
 
-    setPerson((prev) => ({
-      ...prev,
-      class: classSelect,
-      subclass: "",
-      spell: {
-        ...prev.spell,
-        truque: {},
-        magia: {},
-      },
-    }));
+    setLoading(true);
 
-    const classQuery = await getClassesQueryApi(classSelect);
+    try {
+      if (classSelect === person.class) return;
 
-    const proficiencesQuery = classQuery.proficiencies;
-    const lifeDice = classQuery.hit_die;
-
-    const kit = Object.values(kits).find((el) =>
-      el.class.includes(classSelect),
-    );
-
-    setPerson((prev) => ({
-      ...prev,
-      proficiencies: proficiencesQuery,
-      savingThrows: classQuery.saving_throws,
-      lifeDice: lifeDice,
-      inventory: [...(kit?.items ?? [])],
-    }));
-
-    const classQueryLevel = await getClassLevelApi(classSelect, person.level);
-
-    const featuresClass = classQueryLevel.features;
-
-    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
-    setPerson((prev) => ({
-      ...prev,
-      features: featuresClass,
-      infoSpell: {
-        ...prev.infoSpell,
-        attrCon: "",
-        spell: false,
-      },
-    }));
-
-    setMenuPreview((prev) => prev.filter((el) => el.name !== "magia"));
-    if (
-      classQuery.spells &&
-      classQuery.spells.length > 0 &&
-      classQuery.spellcasting.level <= person.level
-    ) {
-      setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
-      setMenuPreview((prev) => [
-        ...prev,
-        {
-          name: "magia",
-          ativo: false,
-        },
-      ]);
       setPerson((prev) => ({
         ...prev,
-        infoSpell: {
-          ...prev.infoSpell,
-          attrCon: classQuery.spellcasting.spellcasting_ability.index,
-          spell: true,
-          spellKnow: classQueryLevel.spellcasting,
+        class: classSelect,
+        subclass: "",
+        spell: {
+          ...prev.spell,
+          truque: {},
+          magia: {},
         },
       }));
 
-      console.log(person);
-    } else {
+      const classQuery = await getClassesQueryApi(classSelect);
+
+      const proficiencesQuery = classQuery.proficiencies;
+      const lifeDice = classQuery.hit_die;
+
+      const kit = Object.values(kits).find((el) =>
+        el.class.includes(classSelect),
+      );
+
+      setPerson((prev) => ({
+        ...prev,
+        proficiencies: proficiencesQuery,
+        savingThrows: classQuery.saving_throws,
+        lifeDice: lifeDice,
+        inventory: [...(kit?.items ?? [])],
+      }));
+
+      const classQueryLevel = await getClassLevelApi(classSelect, person.level);
+
+      const featuresClass = classQueryLevel.features;
+
       setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
       setPerson((prev) => ({
         ...prev,
-        infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
+        features: featuresClass,
+        infoSpell: {
+          ...prev.infoSpell,
+          attrCon: "",
+          spell: false,
+        },
       }));
+
+      setMenuPreview((prev) => {
+        const magiaAtiva = prev.some((el) => el.name === "magia" && el.ativo);
+
+        return prev
+          .filter((el) => el.name !== "magia")
+          .map((el) => ({
+            ...el,
+            ativo: magiaAtiva ? el.name === "geral" : el.ativo,
+          }));
+      });
+      if (
+        classQuery.spells &&
+        classQuery.spells.length > 0 &&
+        classQuery.spellcasting.level <= person.level
+      ) {
+        setBtns((prevBtns) => [...prevBtns, { name: "Magias" }]);
+        setMenuPreview((prev) => [
+          ...prev,
+          {
+            name: "magia",
+            ativo: false,
+          },
+        ]);
+        setPerson((prev) => ({
+          ...prev,
+          infoSpell: {
+            ...prev.infoSpell,
+            attrCon: classQuery.spellcasting.spellcasting_ability.index,
+            spell: true,
+            spellKnow: classQueryLevel.spellcasting,
+          },
+        }));
+
+        console.log(person);
+      } else {
+        setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Magias"));
+        setPerson((prev) => ({
+          ...prev,
+          infoSpell: { ...prev.infoSpell, attrCon: "", spell: false },
+        }));
+      }
+
+      const subClass = subclass(classSelect, person.level);
+
+      setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
+      if (subClass) {
+        setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
+      }
+    } catch (error) {
+      console.error("Erro ao selecionar classe:", error);
+    } finally {
+      setLoading(false);
     }
-
-    const subClass = subclass(classSelect, person.level);
-
-    setBtns((prevBtns) => prevBtns.filter((btn) => btn.name !== "Subclass"));
-    if (subClass) {
-      setBtns((prevBtns) => [...prevBtns, { name: "Subclass" }]);
-    } 
   }
 
   function selectSubclass(subclass) {

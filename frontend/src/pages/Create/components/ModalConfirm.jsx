@@ -3,7 +3,14 @@ import { useContext, useState } from "react";
 import { PlayerContext } from "../../../context/PlayerContext";
 import { useNavigate } from "react-router-dom";
 
-const ModalConfirm = ({ setPerson, person, points, btns }) => {
+const ModalConfirm = ({
+  setPerson,
+  person,
+  points,
+  btns,
+  loading,
+  setLoading,
+}) => {
   const [namePlayer, setNamePlayer] = useState("");
   const [feedback, setFeedback] = useState("");
   const { player, setPlayer } = useContext(PlayerContext);
@@ -14,6 +21,8 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
   const navigate = useNavigate();
 
   function enviarNome() {
+    if (loading) return;
+
     if (!namePlayer.trim()) {
       setFeedback("Preencha o nome");
       return;
@@ -116,6 +125,7 @@ const ModalConfirm = ({ setPerson, person, points, btns }) => {
             <button
               onClick={enviarNome}
               className="cursor-pointer rounded-3xl bg-amber-950 p-2 shadow-sm shadow-white transition duration-100 hover:translate-y-1 hover:shadow-none"
+              disabled={loading}
             >
               Confirmar
             </button>

@@ -22,6 +22,7 @@ import {
 } from "../../game/calcAbility";
 
 const CreateChar = () => {
+  const [loading, setLoading] = useState(false);
   const [openPage, setOpenPage] = useState({
     name: "Raça",
     race: [],
@@ -219,6 +220,8 @@ const CreateChar = () => {
               points={points}
               setPoints={setPoints}
               setMenuPreview={setMenuPreview}
+              loading={loading}
+              setLoading={setLoading}
             />
           </div>
         </div>
@@ -236,7 +239,14 @@ const CreateChar = () => {
             ) : menuPreview.find(
                 (el) => el.name == "geral" && el.ativo == true,
               ) ? (
-              <ContPerson person={person} setPerson={setPerson} points={points} btns={btns} />
+              <ContPerson
+                person={person}
+                setPerson={setPerson}
+                points={points}
+                btns={btns}
+                loading={loading}
+                setLoading={setLoading}
+              />
             ) : menuPreview.find(
                 (el) => el.name == "magia" && el.ativo == true,
               ) && person.infoSpell.spell ? (
