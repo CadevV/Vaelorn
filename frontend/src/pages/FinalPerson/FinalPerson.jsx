@@ -1,6 +1,7 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { PlayerContext } from "../../context/PlayerContext";
 import personTeste from "./../../assets/personTeste.png";
+import personTeste2 from "./../../assets/personTeste2.png";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -8,6 +9,11 @@ const FinalPerson = () => {
   const { player, setPlayer } = useContext(PlayerContext);
 
   const navigate = useNavigate();
+
+  const [sprites, setSprite] = useState([
+    { src: personTeste, ativo: true },
+    { src: personTeste2, ativo: false },
+  ]);
 
   useEffect(() => {
     if (!player) {
@@ -23,8 +29,8 @@ const FinalPerson = () => {
         </Link>
       </div>
       <div className="flex h-screen min-h-screen items-center justify-center text-gray-50">
-        <div className="flex h-6/7 min-w-2/5 flex-col rounded-lg border p-2 gap-2">
-          <div className="flex-1 flex gap-2 justify-between">
+        <div className="flex h-6/7 min-w-2/5 flex-col gap-2 rounded-lg border p-2">
+          <div className="flex flex-1 justify-between gap-2">
             <div className="w-1/3 rounded-2xl border p-1">
               <h2>Nome: {player?.name}</h2>
               <h2>Classe: {player?.class}</h2>
@@ -34,7 +40,7 @@ const FinalPerson = () => {
 
               <div className="flex gap-2">
                 <p>Defesa: {player?.def}</p>
-                {player.cd && <p>Cd: {player?.cd}</p>}
+                {player?.infoSpell?.spell && <p>Cd: {player?.infoSpell.cd}</p>}
                 <p>Proficiencia: +{player?.profi}</p>
               </div>
             </div>
@@ -61,11 +67,18 @@ const FinalPerson = () => {
             </div>
 
             <figure className="flex w-1/4 flex-col items-center justify-center border bg-white">
-              <img className="w-full" src={personTeste} alt="" />
-              <figCaption className="flex w-full justify-between bg-amber-950">
+              {sprites.map((el) =>
+                el.ativo === true ? (
+                  <img className="w-full" src={el.src} alt="" />
+                ) : null,
+              )}
+              <figcaption className="flex w-full justify-between bg-amber-950">
                 <ChevronLeft size={20} strokeWidth={3} />
-                <ChevronRight size={20} strokeWidth={3} />
-              </figCaption>
+                <ChevronRight
+                  size={20}
+                  strokeWidth={3}
+                />
+              </figcaption>
             </figure>
           </div>
         </div>

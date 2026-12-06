@@ -8,7 +8,6 @@ const Modal = ({ modal, setModal }) => {
   const { player, setPlayer } = useContext(PlayerContext);
 
   function deleteSave() {
-    localStorage.removeItem("player");
     setPlayer(null);
   }
 

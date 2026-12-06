@@ -35,3 +35,13 @@ export const shields = {
     def: 1,
   },
 };
+
+export const armor = {
+  ironchestplate: {
+    name: 'Peitoral de ferro',
+    type: 'medium-armor',
+    category: 'medium-armor',
+    def: 14,
+    modmax: 2,
+  }
+}

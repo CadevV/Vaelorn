@@ -18,7 +18,15 @@ export const calcLife = (lifeDice, level, modCon) =>{
     }
 } 
 
-export const calcDef = (dex) =>{
+export const calcDef = (dex, armor, modArmor, feature, attrFeat) =>{
+    if(feature){
+        return 10 + attrFeat + dex
+    }
+
+    if(armor){
+        return armor + modArmor
+    }
+
     return 10 + dex
 }
 

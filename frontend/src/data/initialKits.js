@@ -6,7 +6,7 @@ export const kits = {
 
   brawler: {
     class: ["paladin", "fighter"],
-    items: ["longsword", "woodshield"],
+    items: ["longsword", "woodshield", "ironchestplate"],
   },
 
   conjurer: {
