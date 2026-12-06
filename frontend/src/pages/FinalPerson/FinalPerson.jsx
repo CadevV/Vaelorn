@@ -1,25 +1,20 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { PlayerContext } from "../../context/PlayerContext";
 import personTeste from "./../../assets/personTeste.png";
 import personTeste2 from "./../../assets/personTeste2.png";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Link, replace, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import TableAbility from "../Create/components/TableAbility";
 
 const FinalPerson = () => {
   const { player, setPlayer } = useContext(PlayerContext);
-
-  const navigate = useNavigate();
-
+  
   const sprites = [personTeste, personTeste2];
 
   const [selected, setSelected] = useState(0);
-
-  useEffect(() => {
-    if (!player) {
-      navigate("/", replace);
-    }
-  }, [player, navigate]);
+  if (!player?.name) {
+    return <Navigate to="/" replace />;
+  }
 
   function mudarPersonagem(frente) {
     if (frente) {
@@ -27,10 +22,12 @@ const FinalPerson = () => {
         setSelected((prev) => prev + 1);
       }
     } else {
-      if (selected + 1 >= sprites.length) {
+      if (selected > 0) {
         setSelected((prev) => prev - 1);
       }
     }
+
+    setPlayer((prev) => ({ ...prev, aparencia: sprites[selected] }));
   }
 
   return (
@@ -40,7 +37,7 @@ const FinalPerson = () => {
           <ChevronLeft size={30} />
         </Link>
       </div>
-      <div className="flex h-screen min-h-screen items-center justify-center text-gray-50 p-2">
+      <div className="flex h-screen min-h-screen items-center justify-center p-2 text-gray-50">
         <div className="flex min-h-6/7 min-w-2/5 flex-col gap-2 rounded-lg border p-2">
           <div className="flex flex-1 justify-between gap-2">
             <div className="flex w-1/3 flex-col gap-2 rounded-2xl border p-1">
@@ -94,12 +91,12 @@ const FinalPerson = () => {
               {<img src={sprites[selected]} alt="Personagem" />}
               <figcaption className="flex w-full justify-between bg-amber-950">
                 <ChevronLeft
-                  onClick={() => mudarPersonagem(true)}
+                  onClick={() => mudarPersonagem(false)}
                   size={20}
                   strokeWidth={3}
                 />
                 <ChevronRight
-                  onClick={() => mudarPersonagem(false)}
+                  onClick={() => mudarPersonagem(true)}
                   size={20}
                   strokeWidth={3}
                 />
