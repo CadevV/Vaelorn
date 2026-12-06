@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { PlayerContext } from "../../context/PlayerContext";
 import personTeste from "./../../assets/personTeste.png";
 import personTeste2 from "./../../assets/personTeste2.png";
@@ -8,26 +8,26 @@ import TableAbility from "../Create/components/TableAbility";
 
 const FinalPerson = () => {
   const { player, setPlayer } = useContext(PlayerContext);
-  
+
   const sprites = [personTeste, personTeste2];
 
-  const [selected, setSelected] = useState(0);
+  const selected = Number.isInteger(player?.aparencia)
+  ? player.aparencia
+  : 0;
+
   if (!player?.name) {
     return <Navigate to="/" replace />;
   }
 
   function mudarPersonagem(frente) {
-    if (frente) {
-      if (selected + 1 < sprites.length) {
-        setSelected((prev) => prev + 1);
-      }
-    } else {
-      if (selected > 0) {
-        setSelected((prev) => prev - 1);
-      }
-    }
+    const next = frente ? selected + 1 : selected - 1;
 
-    setPlayer((prev) => ({ ...prev, aparencia: sprites[selected] }));
+    if (next >= 0 && next < sprites.length) {
+      setPlayer((prev) => ({
+        ...prev,
+        aparencia: next,
+      }));
+    }
   }
 
   return (
