@@ -1,16 +1,35 @@
-# React + Vite
+# Vaelorn
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+RPG inspirado em Dungeons & Dragons 5e, desenvolvido como um projeto pessoal.
 
-Currently, two official plugins are available:
+## v0.1.0 — Character Creator
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Criação e personalização de personagens.
+- Raças, classes, subclasses e sub-raças.
+- Distribuição de atributos e cálculos automáticos.
+- Seleção de magias e equipamentos iniciais.
+- Seleção de aparência.
+- Salvamento e carregamento local.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Vite
+- Tailwind CSS
+- Motion
+- D&D 5e API
 
-## Expanding the ESLint configuration
+## Executando o projeto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Desenvolvimento
+
+A versão atual contempla apenas a criação de personagens. Combate, exploração e campanha serão desenvolvidos futuramente.
+
+Desenvolvido por [CadevV](https://github.com/CadevV).
